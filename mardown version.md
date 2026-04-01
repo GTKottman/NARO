@@ -1,3 +1,4 @@
+# 1 Executive Summary
 This report aims to present the entirety of the results from a cybersecurity assessment conducted for and on the behalf of NARO, Inc. The assessment is evaluating NARO's administrative, technical, and physical security controls across its facilities, information systems, and all of its operational processes. The assessment was initiated after there were growing concerns about a ransomware attack and some data breaches that have affected organizations horizontal and of similar size and industry to NARO.
 
 The assessment team has reviewed the policies of the organizations as well as their procedures. They also have conducted in-person interviews with key NARO personnel, along with performing facility walkthroughs and validating technical controls where access was available. The team, unfortunately, identified several weaknesses that could be exploited by an adversary. They also have made some observations where evidence was insufficient to make a true determination. The team also identified strengths, that NARO should continue to maintain and build upon.
@@ -10,7 +11,7 @@ Lastly, the team would like to thank William Donaldson III, the CEO, Karen, the 
 
 
 
-2.1
+# 2.1 Background
 In Q1 of 2026, AOTIR Inc., (Another Organization That Isn't Real) which is a pretty small business providing similar services to those offered by our client NARO, suffered a severe ransomware attack that took their operations offline for approximately two months while they feverishly worked to recover. The incident resulted in not only the five nines being destroyed, but significantly affected financial gain and caused many financial losses, as well as reputational damage and disruption to their customers and business partners. The unfortunate news of this event has raised serious concerns among companies like NARO and their leadership about the organization's own exposure to these exact threats.
 
 NARO is a small business that operates out of an office space in the Cyber Tower building where it is a tenant. They maintain administrative offices as well as a dedicated labs area, supported by a small workforce. The organization does process sensitive customer information, including credit card data, as part of its routine business operations. IT operations are outsourced and managed with the assistance of an external IT consultant rather than a full-time internal department. Prior to this engagement between us and NARO, NARO has not undergone any formal cybersecurity assessments.
@@ -20,7 +21,7 @@ Although they have not experienced a known security breach or any significant cy
 
 
 
-2.2  Scope
+# 2.2  Scope
 The scope of the ongoing assessment includes the people, processes, and the technology assets, as well as the facilities associated with the NAR operations. The assessment is covering the following areas. 
 
 1. Evaluations of existing policies and procedures that are related to identity and access management, like users, passwords, permissions, or anything else. 
@@ -45,13 +46,15 @@ Limitations: Constraints applied to this assessment:
 4. Not all policies for the organization and procedures were available in written or formalized form at the time of the assessment, which limited our team's ability to accurately and fully evaluate certain controls within the administration.
 5. The assessment was conducted within a fixed timeline, which limited the depth and the number of follow-up inquiries that could be completed.
 
+# 2.3 Report Organization
 The remaining content within this report is organized as follows: Section 3 provides a general overview of NARA facilities, their systems, and their processes. Section 4 describes methodology that is used by the assessment team. Section 5 describes the activities that our team conducted. The assessment results can be found in Section 6, with our conclusions and our recommendations for follow-on activities in Section 7. Appendices include additional supporting information related to the assessment.
 
----
+# 3 System Overview
 
 The company NARO is operating from one facility, which is a leased suite from the Cyber Tower commercial office building that supports administrative functions, customer pacing services, and data processing operations. In this section, the aim is to describe the physical environment with key information systems and technological infrastructure. All findings in Section 6 trace back to the system descriptions in this section.
 
-3.1. Administrative Building. NARO occupies a single-floor suite, which is around approximately 3,000 square feet within the Cyber Tower building, where they are a tenant. In this suite, there are administrative offices, a dedicated labs area, a server closet, a conference room, and a break room. The business functions are always conducted on-site, and they also include day-to-day administrative operations, customer-facing services, and data processing activities that often involve sensitive customer information, including credit card data. The IT infrastructure is maintained with the assistance of an external IT consultant. Building-level access controls to the lobby, elevators, stairwells, and common areas are managed by the Cyber Tower landlord and were not able to be assessed as part of this arrangement. See section 2.2.
+# 3.1. Administrative Building. 
+NARO occupies a single-floor suite, which is around approximately 3,000 square feet within the Cyber Tower building, where they are a tenant. In this suite, there are administrative offices, a dedicated labs area, a server closet, a conference room, and a break room. The business functions are always conducted on-site, and they also include day-to-day administrative operations, customer-facing services, and data processing activities that often involve sensitive customer information, including credit card data. The IT infrastructure is maintained with the assistance of an external IT consultant. Building-level access controls to the lobby, elevators, stairwells, and common areas are managed by the Cyber Tower landlord and were not able to be assessed as part of this arrangement. See section 2.2.
 
 Building access controls: The CyberTower building manages lobby and elevator access for all of the tenants. Any entry to the NARO suite is controlled by a proximity card reader using a popular and recognized access control standard. The lab's area within the suite is secured by a pin-only keypad. Policies for employee and visitor identification are maintained by NARO, and visitors are required to be escorted everywhere while on site. 
 
@@ -62,7 +65,7 @@ Equipment areas:. A dedicated server closet is on the premises, which houses the
 After-hour security: Any access to the suite outside of business hours is strictly restricted by the proximity card system at the suite entrance. The labs area remains pin-protected at all times. Building-level after-hours control, like lobby lockup, exterior lighting, are managed by the Cyber Tower landlord. No independent alarm system or surveillance camera system was identified on NARO's suite during the assessment.
 
 
-3.2 Server and Network Infrastructure
+# 3.2 Server and Network Infrastructure
 NARO's on-premises IT infrastructure is within the server closet described in section 3.1 and is managed by the external IT consultant. When our team assessed the environment, it consisted of one on-premises file and application server. It had approximately 10 user workstations, which were a mix of desktops and laptops, a primitive firewall router, a managed network switch, and they had at least one wireless access point that broadcasts both a corporate SSID and a visitor slash guest SSID. The Ethernet and wired network is configured as a flat network, and there doesn't appear to be any segmentation between the general workstations, servers, and lab equipment. The only exception is a dedicated VLAN for the accounting department. NARO has centralized logging and intrusion detection tools that are deployed to monitor the activity within the network. The IT consultant has a remote monitoring and wipe capability for all company laptops. No formal inventory for software is maintained, and no formal hardware register was provided to our team. The quantities listed below are based on all of the information that we gathered during our interviews and the facility walkthrough.
 
 
@@ -75,7 +78,7 @@ Antivirus and anti-malware: Software that performs antivirus functions is instal
 Patch management: There was no formal patch management process or schedule that we observed. Patching appears to be performed on an ad hoc, random basis by the external IT consultant. No patch log or even tracking mechanisms were identified during the assessment. (see [W-PAT-010]).
 
 
-3.3  Remote Access and Cloud Services
+# 3.3  Remote Access and Cloud Services
 In addition to all of the on-premises infrastructure that was described in section 3.2, NARO employees access resources within the organization remotely, and the organization relies on cloud-based resources for some of its core business functions, including, but not limited to, email, file storage, and payment processing. Remote access is facilitated through cloud service portals and remote management tools maintained by the external IT consultant. The specifics about the remote access technologies and the specifics about the cloud service providers in use were not fully confirmed during our assessment. The information below is based on interviews and the documentation available at the time of our team's engagement.
 
 Remote access method: NARO employees are allowed to work remotely, and they are also allowed to access organizational resources from outside the office. The specifics about the remote access mechanism, whether it's a dedicated VPN client, or a remote desktop protocol, or a direct cloud portal login, was not actually confirmed during the assessment. The external IT consultant maintains remote monitoring and management capabilities for company-owned laptops, including the ability to remotely wipe devices if lost or compromised. (see [S-RMT-004]).
@@ -88,7 +91,7 @@ BYOD policy: The assignment scope included personal devices for work and the use
 
 Third-party IT support, NARO's operations and their IT team are managed with the assistance of an external IT consultant rather than a full-time department that manages internal infrastructure. The consultant has administrative access to the server that's on-premises, the network equipment, the user workstations, and the cloud service accounts. The consultant also has the power to remote monitor and has management capabilities, including the ability to deploy patches, monitor the endpoints, and remotely wipe any company laptops. The consultant's own internal infrastructure policies and staffing are outside the scope of this assignment. See Section 2.2 for more information.
 
-3.4  Critical Views
+# 3.4  Critical Views
 This section of the assessment is going to contain visual artifacts that depict how NARO's systems support critical operations, where any boundaries of trust exist, and where potential attack paths may be present. Each diagram is going to be cross-referenced to findings within section 6. The diagrams constructed from information gathered during interviews, documentation reviews, and facility walkthroughs. Elements marked not confirmed reflect gaps in available evidence.
 
 Figure 3-1: High-Level Network Architecture
@@ -104,7 +107,7 @@ Figure 3-4: Physical Security Zones and Access Control Points
 In this diagram, we see the nested physical security zones from within the Cyber Tower building and its perimeter down to the most restricted areas within the NARO suite. With this, we also see access control mechanisms at each boundary.
 
 
-5  Assessment Activities
+# 5  Assessment Activities
 This section is going to cover the high-level activities that are performed by the assessment team. The observations and the findings made during these activities are discussed in Section 6.
 
 At the beginning of the engagement, our team requested all available security-related documentation from NARO Inc., including their policies, their procedures, their network diagrams, their asset inventories, and incident response plans. NARO provided the documents listed above. Several of the documents lacked version numbers, revision dates, or they also lacked formal approval signatures, making it difficult to determine whether they actually reflected the current organizational practices. Not only that, but not all policies and procedures referenced during the interviews were available in written or formalized form at the time of the assessment. 
