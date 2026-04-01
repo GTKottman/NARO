@@ -47,7 +47,7 @@ Limitations: Constraints applied to this assessment:
 5. The assessment was conducted within a fixed timeline, which limited the depth and the number of follow-up inquiries that could be completed.
 
 # 2.3 Report Organization
-The remaining content within this report is organized as follows: Section 3 provides a general overview of NARA facilities, their systems, and their processes. Section 4 describes methodology that is used by the assessment team. Section 5 describes the activities that our team conducted. The assessment results can be found in Section 6, with our conclusions and our recommendations for follow-on activities in Section 7. Appendices include additional supporting information related to the assessment.
+The remaining content within this report is organized as follows: Section 3 provides a general overview of NARO facilities, their systems, and their processes. Section 4 describes methodology that is used by the assessment team. Section 5 describes the activities that our team conducted. The assessment results can be found in Section 6, with our conclusions and our recommendations for follow-on activities in Section 7. Appendices include additional supporting information related to the assessment.
 
 # 3 System Overview
 
