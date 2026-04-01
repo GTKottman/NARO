@@ -1,0 +1,498 @@
+/* ============================================================
+   NARO Cybersecurity Assessment Report
+   Print-first professional corporate stylesheet
+   ============================================================
+
+   Spacing system:  8pt base (8, 16, 24, 32, 40, 48)
+   Font stack:      Segoe UI / Helvetica Neue (headings + body)
+   Color approach:  Deep navy headings, near-black body, one
+                    muted blue accent for rules and emphasis.
+                    Severity communicated through restrained
+                    earth tones, not neon.
+   ============================================================ */
+
+:root {
+  --navy:         #0f172a;
+  --navy-mid:     #1e293b;
+  --navy-light:   #334155;
+
+  --text:         #1e293b;
+  --text-secondary: #475569;
+  --text-muted:   #64748b;
+
+  --bg:           #fafafa;
+  --bg-tint:      #f8fafc;
+  --bg-header:    #0f172a;
+
+  --rule:         #cbd5e1;
+  --rule-light:   #e2e8f0;
+
+  --sev-high:        #991b1b;
+  --sev-high-bg:     #fef2f2;
+  --sev-high-border: #dc2626;
+
+  --sev-mod:         #92400e;
+  --sev-mod-bg:      #fffbeb;
+  --sev-mod-border:  #d97706;
+
+  --sev-low:         #065f46;
+  --sev-low-bg:      #f0fdf4;
+  --sev-low-border:  #059669;
+
+  --obs-border:      #334155;
+  --obs-bg:          #f1f5f9;
+
+  --radius:       2px;
+
+  --font:         "Lora", Georgia, "Times New Roman", serif;
+  --heading-font: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 11pt;
+  line-height: 1.6;
+}
+
+
+/* --- Page Container --- */
+.page {
+  max-width: 8.5in;
+  margin: 0 auto;
+  padding: 0.75in 1in;
+  text-align: justify;
+}
+
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5 {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+h1 {
+  font-size: 28pt;
+  text-align: center;
+  margin-bottom: 8pt;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 18pt;
+  margin-top: 0;
+  margin-bottom: 12pt;
+  padding-bottom: 8pt;
+  border-bottom: 3pt solid var(--navy);
+  text-align: left;
+}
+
+h3 {
+  font-size: 13pt;
+  margin-top: 20pt;
+  margin-bottom: 6pt;
+  color: var(--navy);
+  text-align: left;
+}
+
+h4 {
+  font-size: 12pt;
+  margin-top: 14pt;
+  margin-bottom: 4pt;
+  color: var(--navy);
+  text-align: left;
+}
+
+p {
+  margin: 6pt 0;
+}
+
+pre {
+  text-align: left;
+}
+
+strong {
+  font-weight: 600;
+  color: var(--text);
+}
+
+
+/* --- Proprietary Notice --- */
+.prop-notice {
+  text-align: center;
+  font-size: 8.5pt;
+  color: var(--text-muted);
+  margin: 24pt 0 8pt 0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+
+/* --- Cover / Title Page --- */
+.cover {
+  min-height: 7in;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.cover-logo {
+  width: 3.2in;
+  height: auto;
+  margin-bottom: 32pt;
+}
+
+.cover .logo-area {
+  font-size: 9pt;
+  color: var(--text-muted);
+  margin-bottom: 40pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cover h1 {
+  font-size: 32pt;
+  line-height: 1.25;
+  margin-bottom: 8pt;
+  color: var(--navy);
+}
+
+.cover .subtitle {
+  font-size: 12pt;
+  margin-top: 8pt;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.cover .divider {
+  width: 3in;
+  height: 0;
+  border: none;
+  border-top: 3pt solid var(--navy);
+  margin: 24pt 0;
+}
+
+
+/* --- Metadata Table --- */
+.meta {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16pt auto;
+  max-width: 4.5in;
+  font-size: 10.5pt;
+}
+
+.meta td {
+  padding: 4pt 6pt;
+  vertical-align: top;
+}
+
+.meta .label {
+  width: 1.6in;
+  color: var(--text-secondary);
+  text-align: right;
+  padding-right: 16pt;
+  font-weight: 600;
+  font-size: 9.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+
+/* --- Table of Contents --- */
+.toc {
+  list-style: none;
+  padding: 0;
+  margin: 8pt 0 16pt 0;
+}
+
+.toc li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  column-gap: 6pt;
+  align-items: end;
+  margin: 3pt 0;
+  font-size: 10.5pt;
+  text-align: left;
+}
+
+.dots {
+  border-bottom: 1px dotted var(--rule);
+  transform: translateY(-0.1em);
+}
+
+.pg {
+  min-width: 0.3in;
+  text-align: right;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.lvl2 { padding-left: 18pt; }
+.lvl3 { padding-left: 36pt; }
+
+
+/* --- Section Page Header (logo + rule on interior pages) --- */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6pt;
+  margin-bottom: 16pt;
+  border-bottom: 1px solid var(--rule);
+}
+
+.section-header .header-logo {
+  height: 28pt;
+  width: auto;
+}
+
+.section-header .header-text {
+  font-size: 8pt;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+
+/* --- Sections --- */
+.section {
+  margin-bottom: 16pt;
+}
+
+
+/* --- Bullet Lists --- */
+.bullets {
+  margin: 6pt 0 10pt 0;
+  padding-left: 24pt;
+}
+
+.bullets li {
+  margin: 4pt 0;
+  line-height: 1.55;
+}
+
+ol.bullets {
+  list-style-type: decimal;
+  padding-left: 28pt;
+}
+
+
+/* --- Data Tables --- */
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10pt 0 14pt 0;
+  font-size: 10pt;
+}
+
+.matrix th,
+.matrix td {
+  padding: 6pt 8pt;
+  vertical-align: top;
+  border: 1px solid var(--rule);
+}
+
+.matrix th {
+  text-align: left;
+  background: var(--bg-header);
+  color: #f1f5f9;
+  font-family: var(--heading-font);
+  font-size: 9.5pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.matrix td {
+  text-align: justify;
+  color: var(--text);
+}
+
+.matrix tr:nth-child(even) td {
+  background: var(--bg-tint);
+}
+
+
+/* --- Findings --- */
+.finding {
+  margin: 10pt 0;
+  padding: 10pt 14pt;
+  border-left: 3pt solid var(--rule);
+  background: var(--bg-tint);
+  border-radius: var(--radius);
+}
+
+.finding .title {
+  font-weight: 700;
+  font-family: var(--heading-font);
+  font-size: 10.5pt;
+  margin-bottom: 4pt;
+  color: var(--text);
+}
+
+.finding .label {
+  font-weight: 600;
+  font-size: 9.5pt;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+
+/* --- Severity Variants --- */
+.finding--high {
+  border-left-color: var(--sev-high-border);
+  background: var(--sev-high-bg);
+}
+.finding--high .title {
+  color: var(--sev-high);
+}
+
+.finding--mod {
+  border-left-color: #b45309;
+  background: var(--sev-mod-bg);
+}
+.finding--mod .title {
+  color: #78350f;
+}
+
+.finding--low {
+  border-left-color: var(--sev-low-border);
+  background: var(--sev-low-bg);
+}
+.finding--low .title {
+  color: var(--sev-low);
+}
+
+/* Observations use the blue accent */
+.finding--obs {
+  border-left-color: var(--obs-border);
+  background: var(--obs-bg);
+}
+
+
+/* --- Severity Rating Table (Section 4) --- */
+.matrix td strong {
+  font-weight: 600;
+}
+
+
+/* --- Fill Lines (placeholder blanks) --- */
+.fill {
+  border-bottom: 1px solid var(--rule-light);
+  height: 20pt;
+  margin: 4pt 0;
+}
+
+
+/* --- Notes --- */
+.note {
+  color: var(--text-muted);
+  font-size: 9.5pt;
+  font-style: italic;
+  margin: 6pt 0;
+}
+
+
+/* --- Page Break Helpers --- */
+.page-break  { page-break-before: always; break-before: page; }
+.avoid-break { page-break-inside: avoid; break-inside: avoid; }
+
+
+/* --- Print Styles --- */
+@media print {
+  @page {
+    size: Letter;
+    margin: 0.75in;
+
+    @top-center {
+      content: "NARO Proprietary Information";
+      font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 8pt;
+      color: #6b7280;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    @bottom-center {
+      content: counter(page);
+      font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #4b5563;
+    }
+  }
+
+  html, body {
+    background: #fff;
+  }
+
+  .page {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .prop-notice {
+    display: none;
+  }
+
+  .section {
+    margin-bottom: 0;
+  }
+
+  .section-header {
+    margin-bottom: 12pt;
+  }
+
+  .finding {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .matrix th {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .matrix tr:nth-child(even) td {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+
+/* --- Screen Preview Refinements --- */
+@media screen {
+  .page {
+    margin-top: 24pt;
+    margin-bottom: 24pt;
+    border: 1px solid var(--rule-light);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    background: #fff;
+  }
+
+  body {
+    background: #f3f4f6;
+  }
+
+  .page-break {
+    margin-top: 32pt;
+    padding-top: 24pt;
+    border-top: 1px dashed var(--rule);
+  }
+}

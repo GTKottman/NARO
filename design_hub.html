@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NARO Report — Serif Design Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+/* ═══════════════════════════════════════════
+   HUB CHROME
+   ═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #0f1117;
+  color: #e5e7eb;
+  min-height: 100vh;
+}
+
+.hub-header {
+  text-align: center;
+  padding: 48px 24px 20px;
+}
+.hub-header h1 {
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: #f9fafb;
+  margin-bottom: 6px;
+}
+.hub-header p {
+  font-size: 14px;
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+/* ── Card Grid ── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 960px;
+  margin: 0 auto 0;
+  padding: 0 24px 24px;
+}
+@media (max-width: 800px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.card {
+  position: relative;
+  background: #1a1d27;
+  border: 1px solid #2a2d3a;
+  border-radius: 10px;
+  padding: 16px 16px 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card:hover {
+  border-color: #4b5563;
+  background: #1f2233;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.card.active {
+  border-color: #6366f1;
+  background: #1e1f35;
+  box-shadow: 0 0 0 1px #6366f1, 0 8px 24px rgba(99,102,241,0.15);
+}
+
+.card-num {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6366f1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.card-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f3f4f6;
+  line-height: 1.25;
+}
+.card-font {
+  font-size: 12px;
+  color: #9ca3af;
+}
+.card-swatches {
+  display: flex;
+  gap: 5px;
+  margin-top: 2px;
+}
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.card-sample {
+  font-size: 18px;
+  color: #d1d5db;
+  line-height: 1.2;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Sticky Variant Bar ── */
+.variant-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15, 17, 23, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #2a2d3a;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+.variant-bar .pill {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #9ca3af;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.variant-bar .pill:hover { color: #e5e7eb; background: #1f2233; }
+.variant-bar .pill.active {
+  color: #f3f4f6;
+  background: #2d2f45;
+  border-color: #6366f1;
+}
+
+/* ── Preview Frame ── */
+.preview-frame {
+  max-width: 8.5in;
+  margin: 32px auto 64px;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════
+   PREVIEW CONTENT — styled via CSS vars
+   ═══════════════════════════════════════════ */
+.preview {
+  padding: 0.75in 1in;
+  color: var(--t-text);
+  font-family: var(--t-body);
+  font-size: var(--t-size, 11pt);
+  line-height: var(--t-lh, 1.6);
+  background: var(--t-bg, #fff);
+}
+
+/* Cover */
+.p-cover {
+  min-height: 5.5in;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 32pt;
+}
+.p-cover-logo {
+  width: 3in;
+  height: auto;
+  margin-bottom: 28pt;
+}
+.p-cover h1 {
+  font-family: var(--t-heading);
+  font-size: var(--t-h1-size, 26pt);
+  font-weight: var(--t-h1-weight, 700);
+  color: var(--t-heading-color);
+  line-height: 1.2;
+  margin-bottom: 8pt;
+  letter-spacing: var(--t-h1-ls, -0.01em);
+  text-transform: var(--t-h1-tt, none);
+}
+.p-cover .subtitle {
+  font-size: 12pt;
+  color: var(--t-muted);
+  font-weight: 400;
+  margin-top: 6pt;
+}
+.p-cover .cover-divider {
+  width: var(--t-divider-w, 3in);
+  height: 0;
+  border: none;
+  border-top: var(--t-divider, 2pt solid var(--t-accent));
+  margin: 20pt 0;
+}
+.p-meta {
+  width: 100%;
+  max-width: 4.2in;
+  border-collapse: collapse;
+  margin: 12pt auto;
+  font-size: 10.5pt;
+}
+.p-meta td { padding: 3pt 6pt; vertical-align: top; }
+.p-meta .label {
+  width: 1.5in;
+  text-align: right;
+  padding-right: 14pt;
+  font-weight: 600;
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--t-muted);
+}
+.p-notice {
+  text-align: center;
+  font-size: 8.5pt;
+  color: var(--t-muted);
+  margin: 24pt 0 4pt;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Section divider */
+.p-divider {
+  border: none;
+  border-top: 1px dashed #ccc;
+  margin: 32pt 0;
+}
+
+/* Section header bar */
+.p-section-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 6pt;
+  margin-bottom: 14pt;
+  border-bottom: var(--t-section-hdr-border, 1px solid #d1d5db);
+}
+.p-section-hdr .hdr-logo {
+  height: 24pt;
+  width: auto;
+}
+.p-section-hdr .hdr-text {
+  font-size: 7.5pt;
+  color: var(--t-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+}
+
+/* Headings */
+.preview h2 {
+  font-family: var(--t-heading);
+  font-size: var(--t-h2-size, 15pt);
+  font-weight: var(--t-h2-weight, 700);
+  color: var(--t-heading-color);
+  margin: 0 0 10pt 0;
+  padding-bottom: var(--t-h2-pb, 6pt);
+  border-bottom: var(--t-h2-border, 2pt solid var(--t-accent));
+  letter-spacing: var(--t-h2-ls, 0);
+  text-transform: var(--t-h2-tt, none);
+}
+.preview h3 {
+  font-family: var(--t-heading);
+  font-size: var(--t-h3-size, 12pt);
+  font-weight: var(--t-h3-weight, 700);
+  color: var(--t-heading-color);
+  margin: 16pt 0 6pt;
+  letter-spacing: var(--t-h3-ls, 0);
+  text-transform: var(--t-h3-tt, none);
+  font-variant: var(--t-h3-variant, normal);
+}
+
+/* Body */
+.preview p { margin: 6pt 0; }
+.preview ul {
+  margin: 6pt 0 10pt;
+  padding-left: 24pt;
+}
+.preview li { margin: 4pt 0; line-height: 1.55; }
+
+/* Table */
+.p-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10pt 0 14pt;
+  font-size: 10pt;
+}
+.p-table th, .p-table td {
+  padding: 6pt 8pt;
+  vertical-align: top;
+  text-align: left;
+  border: var(--t-tbl-border, 1px solid #d1d5db);
+}
+.p-table th {
+  background: var(--t-tbl-hdr-bg, #edf0f6);
+  color: var(--t-heading-color);
+  font-family: var(--t-heading);
+  font-size: 9pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.p-table td { color: var(--t-text); }
+.p-table tr:nth-child(even) td {
+  background: var(--t-tbl-stripe, #f7f8fb);
+}
+
+/* Findings */
+.p-finding {
+  margin: 10pt 0;
+  padding: 10pt 14pt;
+  border-radius: var(--t-finding-radius, 2px);
+  border-left: var(--t-finding-left, 3pt solid #d1d5db);
+  border-top: var(--t-finding-top, none);
+  background: var(--t-finding-bg, #f7f8fb);
+  box-shadow: var(--t-finding-shadow, none);
+}
+.p-finding .f-title {
+  font-weight: 700;
+  font-family: var(--t-heading);
+  font-size: 10.5pt;
+  margin-bottom: 4pt;
+}
+.p-finding .f-label {
+  font-weight: 600;
+  font-size: 9pt;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--t-muted);
+}
+.p-finding.high {
+  border-left-color: var(--t-sev-high-border, #dc2626);
+  background: var(--t-sev-high-bg, #fef2f2);
+}
+.p-finding.high .f-title { color: var(--t-sev-high, #991b1b); }
+
+.p-finding.mod {
+  border-left-color: var(--t-sev-mod-border, #d97706);
+  background: var(--t-sev-mod-bg, #fffbeb);
+}
+.p-finding.mod .f-title { color: var(--t-sev-mod, #92400e); }
+
+.p-finding.obs {
+  border-left-color: var(--t-obs-border, #2b5797);
+  background: var(--t-obs-bg, #f0f4fa);
+}
+
+
+/* ═══════════════════════════════════════════
+   THEME DEFINITIONS
+   ═══════════════════════════════════════════ */
+
+/* ── 1. Georgian Classic ── */
+.theme-1 {
+  --t-body: Georgia, "Times New Roman", "Palatino Linotype", serif;
+  --t-heading: Georgia, "Times New Roman", serif;
+  --t-size: 11pt;
+  --t-lh: 1.65;
+  --t-bg: #ffffff;
+  --t-text: #1f2937;
+  --t-muted: #6b7280;
+  --t-heading-color: #1a2744;
+  --t-accent: #1a2744;
+  --t-h1-size: 26pt;
+  --t-h1-weight: 700;
+  --t-h1-ls: -0.01em;
+  --t-h2-size: 15pt;
+  --t-h2-weight: 700;
+  --t-h2-border: 2pt solid #1a2744;
+  --t-h2-pb: 6pt;
+  --t-h3-size: 12pt;
+  --t-h3-weight: 700;
+  --t-section-hdr-border: 1px solid #d1d5db;
+  --t-divider: 2pt solid #1a2744;
+  --t-tbl-hdr-bg: #edf0f6;
+  --t-tbl-border: 1px solid #d1d5db;
+  --t-tbl-stripe: #f7f8fb;
+  --t-finding-left: 3pt solid #d1d5db;
+  --t-finding-bg: #f7f8fb;
+  --t-finding-radius: 2px;
+  --t-sev-high: #991b1b; --t-sev-high-bg: #fef2f2; --t-sev-high-border: #dc2626;
+  --t-sev-mod: #92400e; --t-sev-mod-bg: #fffbeb; --t-sev-mod-border: #d97706;
+  --t-obs-border: #2b5797; --t-obs-bg: #f0f4fa;
+}
+
+/* ── 2. Garamond Elegant ── */
+.theme-2 {
+  --t-body: "EB Garamond", "Palatino Linotype", Palatino, Georgia, serif;
+  --t-heading: "EB Garamond", Georgia, serif;
+  --t-size: 12pt;
+  --t-lh: 1.7;
+  --t-bg: #fffefb;
+  --t-text: #2c2c2c;
+  --t-muted: #7a7265;
+  --t-heading-color: #2c2c2c;
+  --t-accent: #b8860b;
+  --t-h1-size: 30pt;
+  --t-h1-weight: 600;
+  --t-h1-ls: 0.02em;
+  --t-h2-size: 17pt;
+  --t-h2-weight: 600;
+  --t-h2-border: 1pt solid #b8860b;
+  --t-h2-pb: 8pt;
+  --t-h3-size: 13pt;
+  --t-h3-weight: 600;
+  --t-section-hdr-border: 1px solid #e0dbd2;
+  --t-divider: 1pt solid #b8860b;
+  --t-divider-w: 2.5in;
+  --t-tbl-hdr-bg: #f9f6ef;
+  --t-tbl-border: 1px solid #e0dbd2;
+  --t-tbl-stripe: #fdfcf8;
+  --t-finding-left: 2pt solid #b8860b;
+  --t-finding-top: none;
+  --t-finding-bg: #fdfcf8;
+  --t-finding-radius: 0;
+  --t-sev-high: #8b1a1a; --t-sev-high-bg: #fdf5f3; --t-sev-high-border: #c0392b;
+  --t-sev-mod: #8b6914; --t-sev-mod-bg: #fefcf0; --t-sev-mod-border: #b8860b;
+  --t-obs-border: #6b7f5e; --t-obs-bg: #f5f7f2;
+}
+
+/* ── 3. Playfair Dramatic ── */
+.theme-3 {
+  --t-body: "Lora", Georgia, serif;
+  --t-heading: "Playfair Display", Georgia, serif;
+  --t-size: 11pt;
+  --t-lh: 1.65;
+  --t-bg: #fafafa;
+  --t-text: #1e293b;
+  --t-muted: #64748b;
+  --t-heading-color: #0f172a;
+  --t-accent: #b45309;
+  --t-h1-size: 32pt;
+  --t-h1-weight: 700;
+  --t-h1-ls: -0.02em;
+  --t-h2-size: 18pt;
+  --t-h2-weight: 700;
+  --t-h2-border: 3pt solid #0f172a;
+  --t-h2-pb: 8pt;
+  --t-h3-size: 13pt;
+  --t-h3-weight: 600;
+  --t-section-hdr-border: 2px solid #e2e8f0;
+  --t-divider: 3pt solid #0f172a;
+  --t-tbl-hdr-bg: #0f172a;
+  --t-tbl-border: 1px solid #cbd5e1;
+  --t-tbl-stripe: #f1f5f9;
+  --t-finding-left: 4pt solid #cbd5e1;
+  --t-finding-bg: #f8fafc;
+  --t-finding-radius: 0;
+  --t-sev-high: #7f1d1d; --t-sev-high-bg: #fef2f2; --t-sev-high-border: #b91c1c;
+  --t-sev-mod: #78350f; --t-sev-mod-bg: #fffbeb; --t-sev-mod-border: #b45309;
+  --t-obs-border: #334155; --t-obs-bg: #f1f5f9;
+}
+.theme-3 .p-table th { color: #f1f5f9; }
+
+/* ── 4. Merriweather Scholar ── */
+.theme-4 {
+  --t-body: "Merriweather", Georgia, serif;
+  --t-heading: "Merriweather", Georgia, serif;
+  --t-size: 10.5pt;
+  --t-lh: 1.75;
+  --t-bg: #faf9f6;
+  --t-text: #1a3c34;
+  --t-muted: #5f7d6e;
+  --t-heading-color: #1a3c34;
+  --t-accent: #1a3c34;
+  --t-h1-size: 24pt;
+  --t-h1-weight: 700;
+  --t-h1-ls: 0;
+  --t-h2-size: 14pt;
+  --t-h2-weight: 700;
+  --t-h2-border: 2pt solid #2d6a4f;
+  --t-h2-pb: 6pt;
+  --t-h3-size: 11.5pt;
+  --t-h3-weight: 700;
+  --t-h3-tt: none;
+  --t-h3-variant: small-caps;
+  --t-h3-ls: 0.04em;
+  --t-section-hdr-border: 1px solid #c8d6c0;
+  --t-divider: 2pt solid #2d6a4f;
+  --t-tbl-hdr-bg: #e8f0e4;
+  --t-tbl-border: 1px solid #c8d6c0;
+  --t-tbl-stripe: #f2f5ef;
+  --t-finding-left: 3pt solid #c8d6c0;
+  --t-finding-bg: #f5f8f2;
+  --t-finding-radius: 2px;
+  --t-sev-high: #7f1d1d; --t-sev-high-bg: #fef2f2; --t-sev-high-border: #dc2626;
+  --t-sev-mod: #6b4423; --t-sev-mod-bg: #fdf8f0; --t-sev-mod-border: #b8860b;
+  --t-obs-border: #2d6a4f; --t-obs-bg: #eef4eb;
+}
+
+/* ── 5. Lora Burgundy ── */
+.theme-5 {
+  --t-body: "Lora", Georgia, serif;
+  --t-heading: "Lora", Georgia, serif;
+  --t-size: 11pt;
+  --t-lh: 1.65;
+  --t-bg: #fffcfc;
+  --t-text: #2d1f1f;
+  --t-muted: #8b6f6f;
+  --t-heading-color: #6b1d1d;
+  --t-accent: #6b1d1d;
+  --t-h1-size: 26pt;
+  --t-h1-weight: 700;
+  --t-h1-ls: 0;
+  --t-h2-size: 15pt;
+  --t-h2-weight: 700;
+  --t-h2-border: 2pt solid #6b1d1d;
+  --t-h2-pb: 6pt;
+  --t-h3-size: 12pt;
+  --t-h3-weight: 600;
+  --t-section-hdr-border: 1px solid #e0c8c8;
+  --t-divider: 2pt solid #6b1d1d;
+  --t-tbl-hdr-bg: #f9eded;
+  --t-tbl-border: 1px solid #e0c8c8;
+  --t-tbl-stripe: #fdf5f5;
+  --t-finding-left: 3pt solid #e0c8c8;
+  --t-finding-bg: #fdf7f7;
+  --t-finding-radius: 3px;
+  --t-sev-high: #7f1d1d; --t-sev-high-bg: #fef2f2; --t-sev-high-border: #b91c1c;
+  --t-sev-mod: #78350f; --t-sev-mod-bg: #fffbeb; --t-sev-mod-border: #d97706;
+  --t-obs-border: #6b1d1d; --t-obs-bg: #fdf5f5;
+}
+
+/* ── 6. Baskerville Slate ── */
+.theme-6 {
+  --t-body: "Libre Baskerville", Georgia, serif;
+  --t-heading: "Libre Baskerville", Georgia, serif;
+  --t-size: 10.5pt;
+  --t-lh: 1.7;
+  --t-bg: #f8fafc;
+  --t-text: #334155;
+  --t-muted: #94a3b8;
+  --t-heading-color: #1e293b;
+  --t-accent: #475569;
+  --t-h1-size: 24pt;
+  --t-h1-weight: 700;
+  --t-h1-ls: 0;
+  --t-h2-size: 14pt;
+  --t-h2-weight: 700;
+  --t-h2-border: 1pt solid #94a3b8;
+  --t-h2-pb: 8pt;
+  --t-h2-ls: 0.03em;
+  --t-h3-size: 11.5pt;
+  --t-h3-weight: 700;
+  --t-section-hdr-border: 1px solid #e2e8f0;
+  --t-divider: 1pt solid #94a3b8;
+  --t-divider-w: 2in;
+  --t-tbl-hdr-bg: #e2e8f0;
+  --t-tbl-border: 1px solid #e2e8f0;
+  --t-tbl-stripe: #f1f5f9;
+  --t-finding-left: 2pt solid #cbd5e1;
+  --t-finding-bg: #f1f5f9;
+  --t-finding-radius: 0;
+  --t-finding-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  --t-sev-high: #881337; --t-sev-high-bg: #fdf2f8; --t-sev-high-border: #be185d;
+  --t-sev-mod: #713f12; --t-sev-mod-bg: #fefce8; --t-sev-mod-border: #ca8a04;
+  --t-obs-border: #6366f1; --t-obs-bg: #eef2ff;
+}
+
+/* ── 7. Source Serif Minimal ── */
+.theme-7 {
+  --t-body: "Source Serif 4", Georgia, serif;
+  --t-heading: "Source Serif 4", Georgia, serif;
+  --t-size: 11pt;
+  --t-lh: 1.65;
+  --t-bg: #ffffff;
+  --t-text: #111111;
+  --t-muted: #777777;
+  --t-heading-color: #000000;
+  --t-accent: #000000;
+  --t-h1-size: 28pt;
+  --t-h1-weight: 700;
+  --t-h1-ls: -0.02em;
+  --t-h2-size: 16pt;
+  --t-h2-weight: 600;
+  --t-h2-border: 1px solid #000;
+  --t-h2-pb: 8pt;
+  --t-h2-tt: uppercase;
+  --t-h2-ls: 0.06em;
+  --t-h3-size: 12pt;
+  --t-h3-weight: 600;
+  --t-h3-ls: 0.02em;
+  --t-section-hdr-border: 1px solid #ddd;
+  --t-divider: 1px solid #000;
+  --t-divider-w: 2in;
+  --t-tbl-hdr-bg: #f5f5f5;
+  --t-tbl-border: 1px solid #ddd;
+  --t-tbl-stripe: #fafafa;
+  --t-finding-left: 2pt solid #999;
+  --t-finding-top: none;
+  --t-finding-bg: #fafafa;
+  --t-finding-radius: 0;
+  --t-sev-high: #b91c1c; --t-sev-high-bg: #fff5f5; --t-sev-high-border: #ef4444;
+  --t-sev-mod: #a16207; --t-sev-mod-bg: #fffef5; --t-sev-mod-border: #eab308;
+  --t-obs-border: #555; --t-obs-bg: #f9f9f9;
+}
+
+/* ── 8. Crimson Terracotta ── */
+.theme-8 {
+  --t-body: "Crimson Pro", Georgia, serif;
+  --t-heading: "Crimson Pro", Georgia, serif;
+  --t-size: 11.5pt;
+  --t-lh: 1.7;
+  --t-bg: #fdfaf5;
+  --t-text: #3d2e1e;
+  --t-muted: #8b7355;
+  --t-heading-color: #5c2d0e;
+  --t-accent: #9c4221;
+  --t-h1-size: 28pt;
+  --t-h1-weight: 700;
+  --t-h1-ls: 0;
+  --t-h2-size: 16pt;
+  --t-h2-weight: 700;
+  --t-h2-border: 2pt solid #9c4221;
+  --t-h2-pb: 6pt;
+  --t-h3-size: 12.5pt;
+  --t-h3-weight: 600;
+  --t-section-hdr-border: 1px solid #d9c6a8;
+  --t-divider: 2pt solid #9c4221;
+  --t-tbl-hdr-bg: #f0e6d6;
+  --t-tbl-border: 1px solid #d9c6a8;
+  --t-tbl-stripe: #faf5eb;
+  --t-finding-left: 3pt solid #d9c6a8;
+  --t-finding-bg: #faf5eb;
+  --t-finding-radius: 3px;
+  --t-sev-high: #8b1a1a; --t-sev-high-bg: #fdf3f0; --t-sev-high-border: #c0392b;
+  --t-sev-mod: #7c4a1e; --t-sev-mod-bg: #fdf8ef; --t-sev-mod-border: #b8860b;
+  --t-obs-border: #9c4221; --t-obs-bg: #faf2ea;
+}
+  </style>
+</head>
+<body>
+
+<header class="hub-header">
+  <h1>Serif Design Variants</h1>
+  <p>NARO Cybersecurity Assessment Report &mdash; 8 serif typography treatments</p>
+</header>
+
+<!-- ═══ Card Grid ═══ -->
+<div class="card-grid" id="cardGrid">
+
+  <div class="card active" data-theme="1" onclick="setTheme(1)">
+    <span class="card-num">Variant 01</span>
+    <span class="card-name">Georgian Classic</span>
+    <span class="card-font">Georgia &middot; System serif</span>
+    <div class="card-swatches">
+      <span class="swatch" style="background:#1a2744"></span>
+      <span class="swatch" style="background:#2b5797"></span>
+      <span class="swatch" style="background:#edf0f6"></span>
+      <span class="swatch" style="background:#dc2626"></span>
+    </div>
+    <span class="card-sample" style="font-family:Georgia,serif">Cybersecurity Assessment</span>
+  </div>
+
+  <div class="card" data-theme="2" onclick="setTheme(2)">
+    <span class="card-num">Variant 02</span>
+    <span class="card-name">Garamond Elegant</span>
+    <span class="card-font">EB Garamond &middot; Gold accents</span>
+    <div class="card-swatches">
+      <span class="swatch" style="background:#2c2c2c"></span>
+      <span class="swatch" style="background:#b8860b"></span>
+      <span class="swatch" style="background:#f9f6ef"></span>
+      <span class="swatch" style="background:#c0392b"></span>
+    </div>
+    <span class="card-sample" style="font-family:'EB Garamond',serif">Cybersecurity Assessment</span>
+  </div>
+
+  <div class="card" data-theme="3" onclick="setTheme(3)">
+    <span class="card-num">Variant 03</span>
+    <span class="card-name">Playfair Dramatic</span>
+    <span class="card-font">Playfair Display + Lora</span>
+    <div class="card-swatches">
+      <span class="swatch" style="background:#0f172a"></span>
+      <span class="swatch" style="background:#b45309"></span>
+      <span class="swatch" style="background:#f1f5f9"></span>
+      <span class="swatch" style="background:#b91c1c"></span>
+    </div>
+    <span class="card-sample" style="font-family:'Playfair Display',serif">Cybersecurity Assessment</span>
+  </div>
+
+  <div class="card" data-theme="4" onclick="setTheme(4)">
+    <span class="card-num">Variant 04</span>
+    <span class="card-name">Merriweather Scholar</span>
+    <span class="card-font">Merriweather &middot; Green tones</span>
+    <div class="card-swatches">
+      <span class="swatch" style="background:#1a3c34"></span>
+      <span class="swatch" style="background:#2d6a4f"></span>
+      <span class="swatch" style="background:#e8f0e4"></span>
+      <span class="swatch" style="background:#dc2626"></span>
+    </div>
+    <span class="card-sample" style="font-family:'Merriweather',serif">Cybersecurity Assessment</span>
+  </div>
+
+  <div class="card" data-theme="5" onclick="setTheme(5)">
+    <span class="card-num">Variant 05</span>
+    <span class="card-name">Lora Burgundy</span>
+    <span class="card-font">Lora &middot; Wine tones</span>
+    <div class="card-swatches">
+      <span class="swatch" style="background:#6b1d1d"></span>
+      <span class="swatch" style="background:#b91c1c"></span>
+      <span class="swatch" style="background:#f9eded"></span>
+      <span class="swatch" style="background:#d97706"></span>
+    </div>
+    <span class="card-sample" style="font-family:'Lora',serif">Cybersecurity Assessment</span>
+  </div>
+
+  <div class="card" data-theme="6" onclick="setTheme(6)">
+    <span class="card-num">Variant 06</span>
+    <span class="card-name">Baskerville Slate</span>
+    <span class="card-font">Libre Baskerville &middot; Cool blue-gray</span>
+    <div class="card-swatches">
+      <span class="swatch" style="background:#1e293b"></span>
+      <span class="swatch" style="background:#475569"></span>
+      <span class="swatch" style="background:#e2e8f0"></span>
+      <span class="swatch" style="background:#be185d"></span>
+    </div>
+    <span class="card-sample" style="font-family:'Libre Baskerville',serif">Cybersecurity Assessment</span>
+  </div>
+
+  <div class="card" data-theme="7" onclick="setTheme(7)">
+    <span class="card-num">Variant 07</span>
+    <span class="card-name">Source Serif Minimal</span>
+    <span class="card-font">Source Serif 4 &middot; Monochrome</span>
+    <div class="card-swatches">
+      <span class="swatch" style="background:#000000"></span>
+      <span class="swatch" style="background:#555555"></span>
+      <span class="swatch" style="background:#f5f5f5"></span>
+      <span class="swatch" style="background:#ef4444"></span>
+    </div>
+    <span class="card-sample" style="font-family:'Source Serif 4',serif">Cybersecurity Assessment</span>
+  </div>
+
+  <div class="card" data-theme="8" onclick="setTheme(8)">
+    <span class="card-num">Variant 08</span>
+    <span class="card-name">Crimson Terracotta</span>
+    <span class="card-font">Crimson Pro &middot; Earth tones</span>
+    <div class="card-swatches">
+      <span class="swatch" style="background:#5c2d0e"></span>
+      <span class="swatch" style="background:#9c4221"></span>
+      <span class="swatch" style="background:#f0e6d6"></span>
+      <span class="swatch" style="background:#c0392b"></span>
+    </div>
+    <span class="card-sample" style="font-family:'Crimson Pro',serif">Cybersecurity Assessment</span>
+  </div>
+</div>
+
+<!-- ═══ Sticky Pill Bar ═══ -->
+<nav class="variant-bar" id="variantBar">
+  <span class="pill active" data-theme="1" onclick="setTheme(1)">1 &middot; Georgian</span>
+  <span class="pill" data-theme="2" onclick="setTheme(2)">2 &middot; Garamond</span>
+  <span class="pill" data-theme="3" onclick="setTheme(3)">3 &middot; Playfair</span>
+  <span class="pill" data-theme="4" onclick="setTheme(4)">4 &middot; Merriweather</span>
+  <span class="pill" data-theme="5" onclick="setTheme(5)">5 &middot; Lora</span>
+  <span class="pill" data-theme="6" onclick="setTheme(6)">6 &middot; Baskerville</span>
+  <span class="pill" data-theme="7" onclick="setTheme(7)">7 &middot; Source Serif</span>
+  <span class="pill" data-theme="8" onclick="setTheme(8)">8 &middot; Crimson</span>
+</nav>
+
+<!-- ═══ Preview Area ═══ -->
+<div class="preview-frame">
+  <div class="preview theme-1" id="preview">
+
+    <!-- ─── COVER PAGE ─── -->
+    <div class="p-cover">
+      <img src="Core-Defend-Consulting.svg" alt="Core Defend Consulting" class="p-cover-logo">
+      <h1>NARO, Inc.<br>Cybersecurity Assessment Report</h1>
+      <p class="subtitle">Prepared for Not A Real Organization (NARO)</p>
+      <hr class="cover-divider">
+      <table class="p-meta">
+        <tr><td class="label">Prepared By:</td><td>Core Defend Consulting</td></tr>
+        <tr><td class="label">Course:</td><td>CS 3113 &mdash; Principles of Cybersecurity</td></tr>
+        <tr><td class="label">Date:</td><td>3/29/2026</td></tr>
+        <tr><td class="label">Version:</td><td>Rough Draft v1.0</td></tr>
+      </table>
+      <p class="p-notice">NARO Proprietary Information</p>
+    </div>
+
+    <hr class="p-divider">
+
+    <!-- ─── EXECUTIVE SUMMARY ─── -->
+    <div class="p-section-hdr">
+      <img src="Core-Defend-Consulting.svg" alt="" class="hdr-logo">
+      <span class="hdr-text">NARO Proprietary Information</span>
+    </div>
+    <h2>1&nbsp;&nbsp;Executive Summary</h2>
+    <p>This report presents the results of a cybersecurity assessment conducted on behalf of Not A Real Organization (NARO, Inc.). The assessment evaluated NARO's administrative, technical, and physical security controls across its facilities, information systems, and operational processes. The assessment was initiated following growing concerns about ransomware attacks and data breaches affecting organizations of similar size and industry.</p>
+    <p>The assessment team reviewed organizational policies and procedures, conducted in-person interviews with key NARO personnel, performed facility walkthroughs, and validated technical controls where access was available. The team identified several weaknesses that could be exploited by an adversary, along with observations where evidence was insufficient to make a definitive determination.</p>
+
+    <hr class="p-divider">
+
+    <!-- ─── SCOPE EXCERPT ─── -->
+    <div class="p-section-hdr">
+      <img src="Core-Defend-Consulting.svg" alt="" class="hdr-logo">
+      <span class="hdr-text">NARO Proprietary Information</span>
+    </div>
+    <h2>2&nbsp;&nbsp;Introduction</h2>
+    <h3>2.2&nbsp;&nbsp;Scope</h3>
+    <p>The scope of this assessment includes the people, processes, technology assets, and facilities associated with NARO operations. The assessment covered the following areas:</p>
+    <ul>
+      <li>Evaluation of policies and procedures related to identity and access management (users, passwords, permissions, etc.)</li>
+      <li>Assessment of communication and network security, including remote access, work from home, and use of personal devices for work</li>
+      <li>Evaluation of cybersecurity training and awareness programs</li>
+      <li>Analysis of data collection, storage location, retention, and destruction policies and procedures</li>
+      <li>Physical security of systems and information</li>
+      <li>Plans for continuity of operations, disaster recovery, and data backups</li>
+    </ul>
+
+    <hr class="p-divider">
+
+    <!-- ─── TABLE SAMPLE ─── -->
+    <div class="p-section-hdr">
+      <img src="Core-Defend-Consulting.svg" alt="" class="hdr-logo">
+      <span class="hdr-text">NARO Proprietary Information</span>
+    </div>
+    <h2>4&nbsp;&nbsp;Assessment Methodology</h2>
+    <p>Severity ratings are defined as follows:</p>
+    <table class="p-table">
+      <tr><th>Rating</th><th>Definition</th></tr>
+      <tr><td><strong>High</strong></td><td>The weakness could result in significant financial loss, extended operational disruption, or compromise of sensitive data. Immediate action is recommended.</td></tr>
+      <tr><td><strong>Medium</strong></td><td>The weakness increases risk exposure and should be addressed in a reasonable timeframe. Exploitation would require moderate effort or specific conditions.</td></tr>
+      <tr><td><strong>Low</strong></td><td>The weakness represents a minor gap that should be addressed as part of ongoing improvement. Impact is limited in scope or unlikely without additional weaknesses.</td></tr>
+    </table>
+
+    <h3>Asset Summary</h3>
+    <table class="p-table">
+      <tr><th>Asset Category</th><th>Qty</th><th>Owner</th><th>Notes</th></tr>
+      <tr><td>User workstations</td><td>~10</td><td>External IT consultant</td><td>Antivirus installed; patch status unstructured</td></tr>
+      <tr><td>Servers</td><td>1</td><td>External IT consultant</td><td>File/app server; backup media not encrypted</td></tr>
+      <tr><td>Network devices</td><td>~3</td><td>External IT consultant</td><td>Flat network with one accounting VLAN</td></tr>
+      <tr><td>Printers/copiers</td><td>1</td><td>External IT consultant</td><td>Network-connected; open workspace</td></tr>
+    </table>
+
+    <hr class="p-divider">
+
+    <!-- ─── FINDINGS SAMPLE ─── -->
+    <div class="p-section-hdr">
+      <img src="Core-Defend-Consulting.svg" alt="" class="hdr-logo">
+      <span class="hdr-text">NARO Proprietary Information</span>
+    </div>
+    <h2>6&nbsp;&nbsp;Assessment Results</h2>
+    <h3>6.1&nbsp;&nbsp;Weaknesses</h3>
+
+    <div class="p-finding high">
+      <p class="f-title">(High) [W-MFA-009] No Multi-Factor Authentication Required</p>
+      <p><span class="f-label">Justification:</span> There is no indication that NARO requires multi-factor authentication (MFA) to access resources remotely or internal systems. Passwords should not be the only form of authentication, as they can easily be phished or stolen.</p>
+      <p><span class="f-label">Mitigations:</span> Implement multi-factor authentication for all remote access and critical internal systems. Deploy an MFA solution and enforce its use across all user accounts, prioritizing administrative and remote access accounts first.</p>
+    </div>
+
+    <div class="p-finding high">
+      <p class="f-title">(High) [W-ENC-001] On-Site Backups Not Encrypted</p>
+      <p><span class="f-label">Justification:</span> On-site backups are not encrypted, allowing anyone with access to the hard drive easy access to the data. If backup media is stolen or improperly disposed of, sensitive organizational data could be exposed without any additional barrier.</p>
+      <p><span class="f-label">Mitigations:</span> Encrypt all on-site backup media using strong encryption standards (e.g., AES-256). Implement key management procedures to ensure encryption keys are stored securely and separately from the backup media.</p>
+    </div>
+
+    <div class="p-finding mod">
+      <p class="f-title">(Moderate) [W-PAT-010] Unstructured Patch Management Process</p>
+      <p><span class="f-label">Justification:</span> Patching processes seem to be unstructured and there was no observable patch schedule for operating systems or applications. Waiting too long to apply patches can leave known vulnerabilities unpatched.</p>
+      <p><span class="f-label">Mitigations:</span> Establish a formal patch management policy with a defined schedule. Assign a responsible party, maintain a patch log, and use automated tools where possible.</p>
+    </div>
+
+    <h3>6.3&nbsp;&nbsp;Observations</h3>
+
+    <div class="p-finding obs">
+      <p class="f-title">[O-NET-001] Guest Wireless Network Requires No Password</p>
+      <p><span class="f-label">Description:</span> The guest wireless network requires no password, which raises questions about whether guest traffic is isolated from the business network and monitored for misuse.</p>
+      <p><span class="f-label">Recommendation:</span> Verify that the guest wireless network is fully isolated from the internal business network. Implement a captive portal or basic authentication for guest access.</p>
+    </div>
+
+    <p class="p-notice">NARO Proprietary Information</p>
+
+  </div>
+</div>
+
+<script>
+let current = 1;
+
+function setTheme(n) {
+  current = n;
+  const preview = document.getElementById('preview');
+  for (let i = 1; i <= 8; i++) {
+    preview.classList.remove('theme-' + i);
+  }
+  preview.classList.add('theme-' + n);
+
+  document.querySelectorAll('.card').forEach(c => {
+    c.classList.toggle('active', c.dataset.theme == n);
+  });
+  document.querySelectorAll('.pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.theme == n);
+  });
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+    e.preventDefault();
+    setTheme(current >= 8 ? 1 : current + 1);
+  }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    setTheme(current <= 1 ? 8 : current - 1);
+  }
+});
+</script>
+</body>
+</html>

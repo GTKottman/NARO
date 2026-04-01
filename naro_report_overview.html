@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NARO Cybersecurity Assessment Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="naro_theme.css">
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'base',
+        themeVariables: {
+          primaryColor: '#edf0f6',
+          primaryTextColor: '#1a2744',
+          primaryBorderColor: '#2b5797',
+          lineColor: '#4b5563',
+          secondaryColor: '#f7f8fb',
+          tertiaryColor: '#ffffff',
+          fontFamily: '"Lora",Georgia,"Times New Roman",serif',
+          fontSize: '13px'
+        },
+        flowchart: { htmlLabels: true, curve: 'basis' },
+        securityLevel: 'loose'
+      });
+    });
+  </script>
+</head>
+<body>
+  <main class="page">
+
+    <!-- ============ TITLE PAGE ============ -->
+    <div class="cover">
+      <img src="Core-Defend-Consulting.svg" alt="Core Defend Consulting" class="cover-logo">
+      <h1>NARO, Inc.<br>Cybersecurity Assessment Report</h1>
+      <p class="subtitle">Prepared for Not A Real Organization (NARO)</p>
+      <hr class="divider">
+      <table class="meta">
+        <tr><td class="label">Prepared By:</td><td>Core Defend Consulting</td></tr>
+        <tr><td class="label">Course:</td><td>CS 3113 &mdash; Principles of Cybersecurity</td></tr>
+        <tr><td class="label">Date:</td><td>3/29/2026</td></tr>
+        <tr><td class="label">Version:</td><td>Rough Draft v1.0</td></tr>
+      </table>
+      <p class="prop-notice" style="margin-top:48pt;">NARO Proprietary Information</p>
+    </div>
+
+    <!-- ============ EXECUTIVE SUMMARY ============ -->
+    <section class="section page-break">
+      <div class="section-header">
+        <img src="Core-Defend-Consulting.svg" alt="Core Defend Consulting" class="header-logo">
+        <span class="header-text">NARO Proprietary Information</span>
+      </div>
+      <h2>1&nbsp;&nbsp;Executive Summary</h2>
+      <p>This report aims to present the entirety of the results from a cybersecurity assessment conducted for and on the behalf of NARO, Inc. The assessment is evaluating NARO&rsquo;s administrative, technical, and physical security controls across its facilities, information systems, and all of its operational processes. The assessment was initiated after there were growing concerns about a ransomware attack and some data breaches that have affected organizations horizontal and of similar size and industry to NARO.</p>
+      <p>The assessment team has reviewed the policies of the organizations as well as their procedures. They also have conducted in-person interviews with key NARO personnel, along with performing facility walkthroughs and validating technical controls where access was available. The team, unfortunately, identified several weaknesses that could be exploited by an adversary. They also have made some observations where evidence was insufficient to make a true determination. The team also identified strengths, that NARO should continue to maintain and build upon.</p>
+      <p>Of the nine weaknesses that were identified, only four were rated high severity. These four being the absence of multi-factor authentication across all systems and remote access methods, unencrypted backup media that&rsquo;s on-site, a flat network architecture with minimal segmentation, and the password policy that does not currently meet the industry standards.</p>
+      <p>The assessment team recommends that NARO prioritizes the remediation of these high-security findings, especially the ones related to authentication and backup encryption, as those are directly related to the growing concerns about ransomware and data breaches that have affected the organizations adjacent to NARO.</p>
+      <p>Lastly, the team would like to thank William Donaldson III, the CEO, Karen, the office manager, and James, the external IT consultant, for their cooperation, assistance, and time throughout this engagement. Their extreme willingness to share information and facilitate access was unparalleled and essential to the success of this assessment.</p>
+      <p class="prop-notice">NARO Proprietary Information</p>
+    </section>
+
+    <!-- ============ TABLE OF CONTENTS ============ -->
+    <section class="section page-break">
+      <div class="section-header">
+        <img src="Core-Defend-Consulting.svg" alt="Core Defend Consulting" class="header-logo">
+        <span class="header-text">NARO Proprietary Information</span>
+      </div>
+      <h2>Contents</h2>
+      <ul class="toc">
+        <li><span>1&nbsp;&nbsp;Executive Summary</span><span class="dots"></span><span class="pg">2</span></li>
+        <li><span>2&nbsp;&nbsp;Introduction</span><span class="dots"></span><span class="pg">4</span></li>
+        <li class="lvl2"><span>2.1&nbsp;&nbsp;Background</span><span class="dots"></span><span class="pg">4</span></li>
+        <li class="lvl2"><span>2.2&nbsp;&nbsp;Scope</span><span class="dots"></span><span class="pg">4</span></li>
+        <li class="lvl2"><span>2.3&nbsp;&nbsp;Report Organization</span><span class="dots"></span><span class="pg">5</span></li>
+        <li><span>3&nbsp;&nbsp;System Overview</span><span class="dots"></span><span class="pg">6</span></li>
+        <li class="lvl2"><span>3.1&nbsp;&nbsp;Administrative Building</span><span class="dots"></span><span class="pg">6</span></li>
+        <li class="lvl2"><span>3.2&nbsp;&nbsp;Server and Network Infrastructure</span><span class="dots"></span><span class="pg">8</span></li>
+        <li class="lvl2"><span>3.3&nbsp;&nbsp;Remote Access and Cloud Services</span><span class="dots"></span><span class="pg">10</span></li>
+        <li class="lvl2"><span>3.4&nbsp;&nbsp;Critical Views</span><span class="dots"></span><span class="pg">12</span></li>
+        <li><span>4&nbsp;&nbsp;Assessment Methodology</span><span class="dots"></span><span class="pg">14</span></li>
+        <li><span>5&nbsp;&nbsp;Assessment Activities</span><span class="dots"></span><span class="pg">16</span></li>
+        <li class="lvl2"><span>5.1&nbsp;&nbsp;NARO Documentation Review</span><span class="dots"></span><span class="pg">16</span></li>
+        <li class="lvl2"><span>5.2&nbsp;&nbsp;In-Person Interviews</span><span class="dots"></span><span class="pg">17</span></li>
+        <li class="lvl2"><span>5.3&nbsp;&nbsp;Facility Walkthrough</span><span class="dots"></span><span class="pg">18</span></li>
+        <li class="lvl2"><span>5.4&nbsp;&nbsp;Technical Validation</span><span class="dots"></span><span class="pg">19</span></li>
+        <li><span>6&nbsp;&nbsp;Assessment Results and Recommendations</span><span class="dots"></span><span class="pg">20</span></li>
+        <li class="lvl2"><span>6.1&nbsp;&nbsp;Weaknesses</span><span class="dots"></span><span class="pg">20</span></li>
+        <li class="lvl2"><span>6.2&nbsp;&nbsp;Strengths</span><span class="dots"></span><span class="pg">28</span></li>
+        <li class="lvl2"><span>6.3&nbsp;&nbsp;Observations</span><span class="dots"></span><span class="pg">30</span></li>
+        <li><span>7&nbsp;&nbsp;Conclusions and Follow-on Activities</span><span class="dots"></span><span class="pg">33</span></li>
+      </ul>
+      <p class="note">Page numbers are approximate placeholders and will be updated during final layout.</p>
+      <p class="prop-notice">NARO Proprietary Information</p>
+    </section>
+
+    <!-- ============ 2. INTRODUCTION ============ -->
+    <section class="section page-break">
+      <div class="section-header">
+        <img src="Core-Defend-Consulting.svg" alt="Core Defend Consulting" class="header-logo">
+        <span class="header-text">NARO Proprietary Information</span>
+      </div>
+      <h2>2&nbsp;&nbsp;Introduction</h2>
+      <p>This section provides the background for the assessment, describes the scope and limitations of the engagement, and outlines the organization of this report.</p>
+
+      <h3>2.1&nbsp;&nbsp;Background</h3>
+      <p>In Q1 of 2026, AOTIR Inc., (Another Organization That Isn&rsquo;t Real) which is a pretty small business providing similar services to those offered by our client NARO, suffered a severe ransomware attack that took their operations offline for approximately two months while they feverishly worked to recover. The incident resulted in not only the five nines being destroyed, but significantly affected financial gain and caused many financial losses, as well as reputational damage and disruption to their customers and business partners. The unfortunate news of this event has raised serious concerns among companies like NARO and their leadership about the organization&rsquo;s own exposure to these exact threats.</p>
+      <p>NARO is a small business that operates out of an office space in the Cyber Tower building where it is a tenant. They maintain administrative offices as well as a dedicated labs area, supported by a small workforce. The organization does process sensitive customer information, including credit card data, as part of its routine business operations. IT operations are outsourced and managed with the assistance of an external IT consultant rather than a full-time internal department. Prior to this engagement between us and NARO, NARO has not undergone any formal cybersecurity assessments.</p>
+      <p>Although they have not experienced a known security breach or any significant cyber incidences, the AOTIR event and the broader increase in attacks, especially due to more sophisticated attacks being done with AI, small businesses like NARO have decided to take a proactive approach to managing this risk. They have engaged CoreDefend consultant to conduct an independent assessment with the goal of evaluating the existing security across its people, processes, technology, facilities, and any other place that we can help. The goal is to identify weaknesses that could be exploited by an adversary and provide an actionable recommendation that will strengthen the organization&rsquo;s security posture. We are also going to be paying close attention to ransomware resilience, data protection, and management of access.</p>
+
+      <h3>2.2&nbsp;&nbsp;Scope</h3>
+      <p>The scope of the ongoing assessment includes the people, processes, and the technology assets, as well as the facilities associated with the NAR operations. The assessment is covering the following areas.</p>
+      <ol class="bullets">
+        <li>Evaluations of existing policies and procedures that are related to identity and access management, like users, passwords, permissions, or anything else.</li>
+        <li>Assessment of the network security and the communications, including remote access, work from home, and personal devices for work at work.</li>
+        <li>The evaluation of the training and awareness programs for cybersecurity.</li>
+        <li>An analysis of the storage location, data collection, retention, and the destruction policies and procedures.</li>
+        <li>Physical security of systems and information.</li>
+        <li>Continuity plans of operations, disaster recovery, and an analysis of data backups.</li>
+        <li>Identification of technical vulnerabilities.</li>
+      </ol>
+      <p><strong>Out of scope:</strong> The following items are not part of this assessment and are outside of our boundaries.</p>
+      <ol class="bullets">
+        <li>Internal security controls over the building that you are a tenant in. These areas are managed by the landlord. Things like the building perimeter, lobby, stairwells, elevators, and shared common areas are not part of our scope.</li>
+        <li>The external IT consultants&rsquo; internal infrastructure and their policies, along with their staffing. The consultant services to NARO are evaluated, but the internal security posture cannot be assessed.</li>
+        <li>Internal security controls of third-party cloud and software-as-a-service providers used by NARO. Email, file storage, these things like Dropbox, Google Drive, these services were evaluated only at the configuration and access management level, and the provider&rsquo;s internal environments cannot be assessed.</li>
+        <li>Active penetration testing and vulnerability scanning or exploitation of production systems. This is a non-destructive assessment where we are trying to harden your defenses and not poke and prod and find zero days. We are conducting this through documentation, review, interviews, facility walk-throughs, and technical validation of configurations.</li>
+      </ol>
+      <p><strong>Limitations:</strong> Constraints applied to this assessment:</p>
+      <ol class="bullets">
+        <li>This is NARO&rsquo;s first formal cybersecurity assessment, and there are no historical baselines that exist against which to measure improvement or trends.</li>
+        <li>Certain systems of production could not be taken offline or directly tested in order to avoid disrupting the ongoing operations of the business.</li>
+        <li>Some information provided by NARO personnel was contradictory or was incomplete. In particular, conflicting statements regarding password expiration policies were not resolved before the submission of this report. Where the information could not be verified, the report notes the discrepancy.</li>
+        <li>Not all policies for the organization and procedures were available in written or formalized form at the time of the assessment, which limited our team&rsquo;s ability to accurately and fully evaluate certain controls within the administration.</li>
+        <li>The assessment was conducted within a fixed timeline, which limited the depth and the number of follow-up inquiries that could be completed.</li>
+      </ol>
+
+      <h3>2.3&nbsp;&nbsp;Report Organization</h3>
+      <p>The remaining content within this report is organized as follows: Section 3 provides a general overview of NARA facilities, their systems, and their processes. Section 4 describes methodology that is used by the assessment team. Section 5 describes the activities that our team conducted. The assessment results can be found in Section 6, with our conclusions and our recommendations for follow-on activities in Section 7. Appendices include additional supporting information related to the assessment.</p>
+      <p class="prop-notice">NARO Proprietary Information</p>
+    </section>
+
+    <!-- ============ 3. SYSTEM OVERVIEW ============ -->
+    <section class="section page-break">
+      <div class="section-header">
+        <img src="Core-Defend-Consulting.svg" alt="Core Defend Consulting" class="header-logo">
+        <span class="header-text">NARO Proprietary Information</span>
+      </div>
+      <h2>3&nbsp;&nbsp;System Overview</h2>
+      <p>The company NARO is operating from one facility, which is a leased suite from the Cyber Tower commercial office building that supports administrative functions, customer pacing services, and data processing operations. In this section, the aim is to describe the physical environment with key information systems and technological infrastructure. All findings in Section 6 trace back to the system descriptions in this section.</p>
+
+      <h3>3.1&nbsp;&nbsp;Administrative Building</h3>
+      <p>NARO occupies a single-floor suite, which is around approximately 3,000 square feet within the Cyber Tower building, where they are a tenant. In this suite, there are administrative offices, a dedicated labs area, a server closet, a conference room, and a break room. The business functions are always conducted on-site, and they also include day-to-day administrative operations, customer-facing services, and data processing activities that often involve sensitive customer information, including credit card data. The IT infrastructure is maintained with the assistance of an external IT consultant. Building-level access controls to the lobby, elevators, stairwells, and common areas are managed by the Cyber Tower landlord and were not able to be assessed as part of this arrangement. See section 2.2.</p>
+      <ul class="bullets">
+        <li>Building access controls: The CyberTower building manages lobby and elevator access for all of the tenants. Any entry to the NARO suite is controlled by a proximity card reader using a popular and recognized access control standard. The lab&rsquo;s area within the suite is secured by a pin-only keypad. Policies for employee and visitor identification are maintained by NARO, and visitors are required to be escorted everywhere while on site.</li>
+        <li>Office layout: The CyberTower suite includes a pretty small reception area towards the entrance with an open workspace for the general staff and private offices for the CEO and his key personnel, as well as a conference room and a break room. The lab&rsquo;s area is in a separate enclosed space within the suite, again, accessible only through a pin-controlled door.</li>
+        <li>Equipment areas: A dedicated server closet is on the premises, which houses the server, the network switching and routing equipment, the rack, and some on-site backup media. A shared network printer and copier is located in the open workspace area.</li>
+        <li>After-hour security: Any access to the suite outside of business hours is strictly restricted by the proximity card system at the suite entrance. The labs area remains pin-protected at all times. Building-level after-hours control, like lobby lockup, exterior lighting, are managed by the Cyber Tower landlord. No independent alarm system or surveillance camera system was identified on NARO&rsquo;s suite during the assessment.</li>
+      </ul>
+      <table class="matrix">
+        <tr><th>Area</th><th>Description</th><th>Access Control</th><th>Notes</th></tr>
+        <tr><td>Main entrance</td><td>Suite entry door serving as the primary point of entry to the NARO office space</td><td>Proximity card reader</td><td>All employees carry proximity cards; visitors are signed in and escorted at all times</td></tr>
+        <tr><td>Server closet</td><td>Dedicated closet housing the on-premises server, network rack, switching equipment, and on-site backup media</td><td>Proximity card (restricted to IT consultant and management)</td><td>Access limited to authorized personnel; contains sensitive backup media (see [W-ENC-001])</td></tr>
+        <tr><td>Executive offices</td><td>Private offices for the CEO and key staff members</td><td>Standard interior door locks</td><td>No additional electronic access control was observed during the assessment</td></tr>
+        <tr><td>Common areas</td><td>Open workspace, conference room, and break room</td><td>None beyond suite-level proximity card</td><td>Accessible to all NARO personnel and escorted visitors once inside the suite</td></tr>
+      </table>
+
+      <h3 class="page-break">3.2&nbsp;&nbsp;Server and Network Infrastructure</h3>
+      <p class="prop-notice">NARO Proprietary Information</p>
+      <p>NARO&rsquo;s on-premises IT infrastructure is within the server closet described in section 3.1 and is managed by the external IT consultant. When our team assessed the environment, it consisted of one on-premises file and application server. It had approximately 10 user workstations, which were a mix of desktops and laptops, a primitive firewall router, a managed network switch, and they had at least one wireless access point that broadcasts both a corporate SSID and a visitor slash guest SSID. The Ethernet and wired network is configured as a flat network, and there doesn&rsquo;t appear to be any segmentation between the general workstations, servers, and lab equipment. The only exception is a dedicated VLAN for the accounting department. NARO has centralized logging and intrusion detection tools that are deployed to monitor the activity within the network. The IT consultant has a remote monitoring and wipe capability for all company laptops. No formal inventory for software is maintained, and no formal hardware register was provided to our team. The quantities listed below are based on all of the information that we gathered during our interviews and the facility walkthrough.</p>
+      <table class="matrix">
+        <tr><th>Asset Category</th><th>Quantity</th><th>Owner</th><th>OS / Platform</th><th>Notes</th></tr>
+        <tr><td>User workstations</td><td>~10 (desktops and laptops)</td><td>External IT consultant</td><td>Windows (specific version not confirmed)</td><td>Antivirus installed; patch status unstructured (see [W-PAT-010]); laptops support remote wipe (see [S-RMT-004])</td></tr>
+        <tr><td>Servers</td><td>1</td><td>External IT consultant</td><td>Windows Server (specific version not confirmed)</td><td>File/application server; on-site backup media not encrypted (see [W-ENC-001]); off-site backups also maintained (see [S-BKP-005])</td></tr>
+        <tr><td>Network devices</td><td>~3 (firewall/router, switch, wireless AP)</td><td>External IT consultant</td><td>Make/model not confirmed</td><td>Flat network with one accounting VLAN (see [W-NET-001]); guest wireless requires no password (see [O-NET-001])</td></tr>
+        <tr><td>Printers/copiers</td><td>1</td><td>External IT consultant</td><td>Make/model not confirmed</td><td>Network-connected; located in open workspace area</td></tr>
+      </table>
+      <ul class="bullets">
+        <li>Network segmentation: The wired network appears to be configured as a flat network, without any segmentation between the general workstations, the servers, and lab equipment. The only exception is the dedicated VLAN for the accounting department. A guest wireless SSID is broadcast, but it also requires no password. It was not confirmed during the assessment whether guest traffic is currently isolated from the internal business network. (see [W-NET-001], [O-NET-001]).</li>
+        <li>Firewall: A perimeter firewall and/or router is actually deployed on the network edge. The specific make, model, and the ruleset configuration were not identified or confirmed in person during the assessment. This particular device is managed by the external IT consultant.</li>
+        <li>Antivirus and anti-malware: Software that performs antivirus functions is installed on all user workstations and on-premises server. The specific name of the product was not confirmed, and automatic updates appear to be enabled, though update compliance across all endpoints was not independently verified by our team.</li>
+        <li>Patch management: There was no formal patch management process or schedule that we observed. Patching appears to be performed on an ad hoc, random basis by the external IT consultant. No patch log or even tracking mechanisms were identified during the assessment. (see [W-PAT-010]).</li>
+      </ul>
+
+      <h3 class="page-break">3.3&nbsp;&nbsp;Remote Access and Cloud Services</h3>
+      <p class="prop-notice">NARO Proprietary Information</p>
+      <p>In addition to all of the on-premises infrastructure that was described in section 3.2, NARO employees access resources within the organization remotely, and the organization relies on cloud-based resources for some of its core business functions, including, but not limited to, email, file storage, and payment processing. Remote access is facilitated through cloud service portals and remote management tools maintained by the external IT consultant. The specifics about the remote access technologies and the specifics about the cloud service providers in use were not fully confirmed during our assessment. The information below is based on interviews and the documentation available at the time of our team&rsquo;s engagement.</p>
+      <ul class="bullets">
+        <li>Remote access method: NARO employees are allowed to work remotely, and they are also allowed to access organizational resources from outside the office. The specifics about the remote access mechanism, whether it&rsquo;s a dedicated VPN client, or a remote desktop protocol, or a direct cloud portal login, was not actually confirmed during the assessment. The external IT consultant maintains remote monitoring and management capabilities for company-owned laptops, including the ability to remotely wipe devices if lost or compromised. (see [S-RMT-004]).</li>
+        <li>Cloud or software-as-a-service applications: NARO uses many third-party cloud and software-as-a-service providers for email and cloud storage. The organization processes sensitive customer information as well, including credit card data, as part of their routine business operations, indicating there is a use of a payment or accounting application. Again, the specific vendors, service tiers, and configurations for these cloud services were not confirmed by our team. The internal security controls of all of the third-party providers were all outside the scope of this assignment. Only NARO&rsquo;s configuration and access management practices were evaluated (see section 2.2).</li>
+        <li>Multi-factor authentication status, at the time of this assessment, there was no indication that NARO requires their employees to use multi-factor authentication for any system, neither for remote access or even the organizational resources, nor for the authentication to cloud services or internal applications. From what we saw, all access appears to rely solely on username and password credentials.</li>
+        <li>BYOD policy: The assignment scope included personal devices for work and the use of them. Indications suggest that employees may use personal mobile devices to access work-related systems, such as the calendar or their email. No formal BYOD bring-your-own-device policy was provided to the assessment team, and there were no device management solutions for the mobile phones, MDM, that were confirmed. The IT consultants&rsquo; remote wipe capability applies to the company-owned laptops, (see [S-RMT-004]) but it was not confirmed whether this extends to personal devices.</li>
+        <li>Third-party IT support, NARO&rsquo;s operations and their IT team are managed with the assistance of an external IT consultant rather than a full-time department that manages internal infrastructure. The consultant has administrative access to the server that&rsquo;s on-premises, the network equipment, the user workstations, and the cloud service accounts. The consultant also has the power to remote monitor and has management capabilities, including the ability to deploy patches, monitor the endpoints, and remotely wipe any company laptops. The consultant&rsquo;s own internal infrastructure policies and staffing are outside the scope of this assignment. See Section 2.2 for more information.</li>
+      </ul>
+      <table class="matrix">
+        <tr><th>Service Category</th><th>Provider / Platform</th><th>Access Method</th><th>MFA Status</th><th>Notes</th></tr>
+        <tr><td>Cloud email</td><td>Not confirmed</td><td>Web portal / mail client</td><td>Not enabled (see [W-MFA-009])</td><td>Used for routine business communication; specific provider not identified during the assessment</td></tr>
+        <tr><td>Cloud file storage</td><td>Not confirmed</td><td>Web portal / sync client</td><td>Not enabled (see [W-MFA-009])</td><td>Used for document storage and sharing; referenced in scope exclusions (Section 2.2)</td></tr>
+        <tr><td>Payment / accounting</td><td>Not confirmed</td><td>Application or web portal</td><td>Not enabled (see [W-MFA-009])</td><td>Processes sensitive customer information including credit card data; access restricted to accounting VLAN on-site (see [W-NET-001])</td></tr>
+        <tr><td>Remote access</td><td>Not confirmed (VPN, RDP, or cloud portal)</td><td>Remote connection to internal resources</td><td>Not enabled (see [W-MFA-009])</td><td>Specific technology not identified; employees confirmed to work remotely</td></tr>
+        <tr><td>IT remote management</td><td>External IT consultant tooling</td><td>Remote monitoring and management (RMM)</td><td>Not confirmed</td><td>Consultant can monitor endpoints, deploy patches, and remotely wipe company laptops (see [S-RMT-004])</td></tr>
+      </table>
+
+      <h3 class="page-break">3.4&nbsp;&nbsp;Critical Views</h3>
+      <p class="prop-notice">NARO Proprietary Information</p>
+      <p>This section of the assessment is going to contain visual artifacts that depict how NARO&rsquo;s systems support critical operations, where any boundaries of trust exist, and where potential attack paths may be present. Each diagram is going to be cross-referenced to findings within section 6. The diagrams constructed from information gathered during interviews, documentation reviews, and facility walkthroughs. Elements marked not confirmed reflect gaps in available evidence.</p>
+
+      <!-- ---- Figure 3-1 ---- -->
+      <h4>Figure 3-1: High-Level Network Architecture</h4>
+      <p>In this diagram, we see a depiction of NARO&rsquo;s network topology from the internet&rsquo;s edge and all the way through the perimeter firewall into the internal endpoints, cloud services, and the IT consultant&rsquo;s remote management path. Trust boundaries and segmentation gaps are also annotated.</p>
+      <pre class="mermaid">
+flowchart LR
+    RemoteEmp["Remote Employees<br/><i>No MFA [W-MFA-009]</i>"] --> Internet
+    ITConsult["IT Consultant<br/>RMM / Remote Mgmt"] --> Internet
+    Internet(("Internet")) --> Firewall
+    Internet --> CloudEmail["Cloud Email"] & CloudFiles["Cloud File Storage"] & PaymentApp["Payment /<br/>Accounting App"]
+
+    subgraph naro_perimeter ["NARO Network Perimeter"]
+        Firewall{{"Firewall / Router<br/><i>Make/model not confirmed</i>"}} --> Switch["Managed Switch"]
+        Switch --> Server[("File / App Server<br/>Windows Server")]
+        Switch --> Workstations["~10 Workstations"]
+        Switch --> Printer["Printer / Copier"]
+        Switch --> LabsEquip["Labs Equipment"]
+        Switch --> AcctWS["Accounting WS<br/><i>Dedicated VLAN</i>"]
+        Switch --> WAP["Wireless AP"]
+        WAP --> CorpSSID["Corporate SSID"]
+        WAP -.-|"Isolation unknown"| GuestSSID["Guest SSID<br/><i>No password [O-NET-001]</i>"]
+        Server --> BackupMedia[("Backup Media<br/><b>Unencrypted</b><br/>[W-ENC-001]")]
+    end
+
+    Server -->|"Off-site"| OffsiteBackup[("Off-site Backup<br/>[S-BKP-005]")]
+      </pre>
+      <p class="note">Figure 3-1 -- The flat internal network [W-NET-001] allows lateral movement between almost all systems; only the accounting VLAN is segmented. Guest wireless isolation is unconfirmed [O-NET-001]. All remote access lacks MFA [W-MFA-009]. On-site backup media is unencrypted [W-ENC-001].</p>
+
+      <!-- ---- Figure 3-2 ---- -->
+      <h4 class="page-break">Figure 3-2: User Access Flow and Authentication Paths</h4>
+      <p>In this diagram, we see the traces of the authentication path for every type of employee or user that has access to NARO resources. This helps highlight where multifactor authentication is absent and where password-only controls are in effect.</p>
+      <pre class="mermaid">
+flowchart LR
+    OnSite["On-site Employee"] -->|"Prox card<br/>[S-PHY-001]"| Suite["NARO Suite"]
+    Remote["Remote Employee"] -->|"Internet"| RemoteGW["Remote Access<br/><i>Method not confirmed</i>"]
+    Consult["IT Consultant"] -->|"Internet"| RMM["RMM Tooling"]
+    BYOD["Personal Device<br/><i>No BYOD policy</i>"] -->|"Internet"| CloudAuth["Cloud Portal"]
+    Visitor["Visitor"] -->|"Escorted<br/>[S-IDT-001]"| GuestWiFi["Guest Wi-Fi<br/><i>No password [O-NET-001]</i>"]
+
+    Suite -->|"Username + Password<br/><b>No MFA</b> [W-MFA-009]<br/><i>8-char min [W-PWD-007]</i>"| InternalRes
+    RemoteGW -->|"Username + Password<br/><b>No MFA</b> [W-MFA-009]"| InternalRes
+    RMM -->|"Admin credentials"| InternalRes["Internal Resources<br/>Server, Workstations,<br/>Network Devices"]
+    CloudAuth -->|"Username + Password<br/><b>No MFA</b> [W-MFA-009]"| CloudRes["Cloud Services<br/>Email, Files, Calendar"]
+    RemoteGW -->|"Username + Password<br/><b>No MFA</b>"| CloudRes
+    GuestWiFi -->|"Internet only<br/><i>Isolation not confirmed</i>"| ExtOnly["External Internet"]
+
+    Suite -->|"PIN keypad<br/>[W-PHY-002]"| Labs["Labs Area"]
+    Suite -->|"Accounting staff"| AcctVLAN["Accounting VLAN"]
+      </pre>
+      <p class="note">Figure 3-2 -- No authentication path includes MFA [W-MFA-009]. All password prompts enforce only an 8-character minimum with annual rotation [W-PWD-007]. The IT consultant has administrative access to all systems via RMM. BYOD lacks policy and MDM controls. Visitors access guest Wi-Fi without a password [O-NET-001].</p>
+
+      <!-- ---- Figure 3-3 ---- -->
+      <h4 class="page-break">Figure 3-3: Sensitive Data Flow</h4>
+      <p>This diagram traces how sensitive data, particularly the credit card information, enters and moves through NARO&rsquo;s environment, as well as how it&rsquo;s stored. Trust boundaries and encryption gaps are also annotated.</p>
+      <pre class="mermaid">
+flowchart LR
+    Customer(["Customer<br/>Credit Card Data"]) -->|"Input"| AcctWS["Accounting WS<br/><i>Dedicated VLAN</i>"]
+    AcctWS --> PayApp["Payment / Accounting App"]
+    PayApp -->|"Processing"| Server[("File / App Server")]
+    GenWS["General Workstations"] <-->|"Flat network [W-NET-001]"| Server
+    RemoteEmp["Remote Employee"] -->|"Internet<br/><i>Encryption not confirmed</i>"| Server
+
+    Server --> BackupLocal[("On-site Backup<br/><b>NOT ENCRYPTED</b><br/>[W-ENC-001]")]
+    Server -->|"Off-site copy"| OffsiteBkp[("Off-site Backup<br/>[S-BKP-005]")]
+    Server -.->|"Sync / upload"| CloudFiles["Cloud File Storage<br/><i>Data stored unknown</i>"]
+    GenWS -.->|"Attachments"| CloudEmail["Cloud Email<br/><i>May contain<br/>sensitive data</i>"]
+      </pre>
+      <p class="note">Figure 3-3 -- Credit card data flows from customer through accounting workstations to the file server across the flat network. On-site backup media is unencrypted [W-ENC-001] and physically accessible in the server closet. Off-site backups provide redundancy [S-BKP-005]. The flat network allows any compromised workstation to reach the server [W-NET-001]. No formal data retention or destruction policy was confirmed.</p>
+
+      <!-- ---- Figure 3-4 ---- -->
+      <h4 class="page-break">Figure 3-4: Physical Security Zones and Access Control Points</h4>
+      <p>In this diagram, we see the nested physical security zones from within the Cyber Tower building and its perimeter down to the most restricted areas within the NARO suite. With this, we also see access control mechanisms at each boundary.</p>
+      <pre class="mermaid">
+flowchart LR
+    Outside["Outside /<br/>Public"] -->|"Building entry<br/><i>Out of scope</i>"| Lobby["CyberTower Lobby<br/>Elevators, Common Areas<br/><i>Landlord-managed</i>"]
+    Lobby -->|"Proximity card<br/>[S-PHY-001]"| Suite["NARO Suite<br/>~3,000 sq ft"]
+
+    Suite --> Reception["Reception"] & OpenWS["Open Workspace<br/><i>Printer, staff</i>"] & ConfRoom["Conference Rm"] & BreakRoom["Break Room"]
+    Suite -->|"Standard locks"| Exec["Executive Offices<br/>CEO + Key Staff"]
+    Suite -->|"Restricted prox card<br/><i>IT consultant + mgmt only</i>"| SrvCloset["Server Closet<br/>Server, Rack, Switch,<br/>Firewall, Backup Media<br/>[W-ENC-001]"]
+    Suite -->|"PIN-only keypad<br/>[W-PHY-002]"| Labs["Labs Area"]
+
+    VisitorNote["Visitors: Escorted at all times [S-IDT-001]"] -.-> Suite
+    SecurityNote["No alarm or camera system confirmed"] -.-> Suite
+      </pre>
+      <p class="note">Figure 3-4 -- The NARO suite uses proximity card access [S-PHY-001] as the primary perimeter control. The server closet requires a restricted proximity card limited to the IT consultant and management. The labs area relies solely on a PIN keypad [W-PHY-002]. No independent alarm or surveillance system was confirmed. Visitors are escorted at all times [S-IDT-001]. Unencrypted backup media [W-ENC-001] is stored in the server closet.</p>
+      <p class="prop-notice">NARO Proprietary Information</p>
+    </section>
+
+    <!-- ============ 4. ASSESSMENT METHODOLOGY ============ -->
+    <section class="section page-break">
+      <div class="section-header">
+        <img src="Core-Defend-Consulting.svg" alt="Core Defend Consulting" class="header-logo">
+        <span class="header-text">NARO Proprietary Information</span>
+      </div>
+      <h2>4&nbsp;&nbsp;Assessment Methodology</h2>
+      <p>The team used the Core Defend Consulting Small Business Cybersecurity Assessment methodology. This methodology was developed specifically for small businesses and nonprofit organizations to address security concerns and issues that are often found in smaller organizations but are addressed in very different ways in large corporations.</p>
+      <p>The overall approach is a non-destructive, evidence-based assessment that evaluates an organization&rsquo;s security posture without disrupting its ongoing operations. Rather than performing active penetration testing or vulnerability scanning against production systems, the methodology relies on four primary evidence collection methods: documentation review, in-person interviews with key personnel, a guided facility walkthrough, and non-invasive technical validation of configurations and controls. This approach allows the assessment team to develop a comprehensive understanding of the organization&rsquo;s administrative, technical, and physical security controls while respecting the operational constraints that are common in small business environments.</p>
+      <p>Evidence gathered during each phase is attributed to its source and collection date in order to maintain traceability throughout the assessment process. The assessment team evaluates the collected evidence against industry-accepted best practices and recognized security frameworks to determine whether each control is operating effectively, is absent, or cannot be fully verified with the information available. Where information from different sources conflicts or where documentation is incomplete, the team notes the discrepancy and classifies the finding accordingly rather than making assumptions. This approach ensures that the final report accurately reflects what was observed and confirmed, while also clearly identifying areas where additional follow-up may be needed.</p>
+      <p>All findings are classified into one of three categories based on the quality and completeness of the supporting evidence. <strong>Weaknesses</strong> are confirmed control failures or material gaps where sufficient evidence exists to determine that the control is either missing or not functioning as intended; each weakness is assigned a severity rating of High, Medium, or Low based on the potential business impact and the likelihood of exploitation. <strong>Strengths</strong> are controls and practices that the team confirmed are operating effectively and that contribute positively to the organization&rsquo;s security posture. <strong>Observations</strong> are items where the evidence was insufficient to classify the finding as a definitive weakness, or where the condition falls partially outside the organization&rsquo;s direct control; observations are documented with recommendations for further investigation or improvement.</p>
+      <p>The methodology consists of the following phases:</p>
+      <ul class="bullets">
+        <li><strong>Planning:</strong> Defined assessment objectives, scope boundaries, communication channels, and evidence collection expectations. Identified stakeholders, scheduled interviews, and coordinated facility access. Established assumptions, dependencies, and known limitations.</li>
+        <li><strong>Data Collection:</strong> Gathered evidence from organizational policies, procedures, system configurations, interview notes, and walkthrough observations. Each piece of evidence was attributed to a source and collection date for traceability.</li>
+        <li><strong>Analysis:</strong> Evaluated collected evidence to determine control effectiveness, identify gaps, and assess risk. Findings were classified as Weaknesses, Strengths, or Observations based on the quality and completeness of available evidence.</li>
+        <li><strong>Reporting:</strong> Documented all findings with supporting evidence, risk ratings, and actionable mitigations. Findings use a three-level severity scale (High, Medium, Low) based on potential business impact and likelihood of exploitation.</li>
+      </ul>
+      <p>Severity ratings are defined as follows:</p>
+      <table class="matrix">
+        <tr><th>Rating</th><th>Definition</th></tr>
+        <tr><td><strong>High</strong></td><td>The weakness could result in significant financial loss, extended operational disruption, or compromise of sensitive data. Immediate action is recommended.</td></tr>
+        <tr><td><strong>Medium</strong></td><td>The weakness increases risk exposure and should be addressed in a reasonable timeframe. Exploitation would require moderate effort or specific conditions.</td></tr>
+        <tr><td><strong>Low</strong></td><td>The weakness represents a minor gap that should be addressed as part of ongoing improvement. Impact is limited in scope or unlikely without additional weaknesses.</td></tr>
+      </table>
+      <p class="prop-notice">NARO Proprietary Information</p>
+    </section>
+
+    <!-- ============ 5. ASSESSMENT ACTIVITIES ============ -->
+    <section class="section page-break">
+      <div class="section-header">
+        <img src="Core-Defend-Consulting.svg" alt="Core Defend Consulting" class="header-logo">
+        <span class="header-text">NARO Proprietary Information</span>
+      </div>
+      <h2>5&nbsp;&nbsp;Assessment Activities</h2>
+      <p>This section is going to cover the high-level activities that are performed by the assessment team. The observations and the findings made during these activities are discussed in Section 6.</p>
+
+      <h3>5.1&nbsp;&nbsp;NARO Documentation Review</h3>
+      <p>The assessment team reviewed the following documents provided by NARO:</p>
+      <table class="matrix">
+        <tr><th>Document</th><th>Version / Status</th><th>Date</th></tr>
+        <tr><td>NARO Information Security Policy</td><td>No version number</td><td>Undated</td></tr>
+        <tr><td>NARO Employee Handbook (includes acceptable use, password requirements, and visitor management sections)</td><td>v1.0</td><td>January 2024</td></tr>
+        <tr><td>IT Support Services Summary (provided by external IT consultant)</td><td>No version number</td><td>March 2025</td></tr>
+        <tr><td>NARO Business Continuity and Backup Procedures</td><td>Draft</td><td>Undated</td></tr>
+      </table>
+      <p>At the beginning of the engagement, our team requested all available security-related documentation from NARO Inc., including their policies, their procedures, their network diagrams, their asset inventories, and incident response plans. NARO provided the documents listed above. Several of the documents lacked version numbers, revision dates, or they also lacked formal approval signatures, making it difficult to determine whether they actually reflected the current organizational practices. Not only that, but not all policies and procedures referenced during the interviews were available in written or formalized form at the time of the assessment.</p>
+      <p>The documentation review revealed that there were several gaps. The information security policy covered general security expectations, but did not cover a comprehensive plan that had been consolidated into a single, organized reference. (see [O-DOC-006]). The employee handbook did include password requirements specifying an eight-character minimum and annual rotation, but the actual statements made during interviews conflicted with the documented policy regarding the expiration date of their passwords. And this discrepancy was not resolved before the submission of this report. On top of this, no formal hardware asset register or software inventory was provided. The business continuity and backup procedures document remained in draft status with no evidence of formal review or approval. Taking all this together, these gaps seem to indicate that NARO&rsquo;s security documentation would benefit from a very well, highly structured review and update cycle. (see [O-POL-001]).</p>
+
+      <h3 class="page-break">5.2&nbsp;&nbsp;In-Person Interviews</h3>
+      <p class="prop-notice">NARO Proprietary Information</p>
+      <p>On the day of March 10th, in 2026, the team conducted some on-site interviews at the NARO suite within their building with the NARO CEO and the office manager. A follow-up interview was also done with NARO&rsquo;s external IT consultant, which was conducted on the day of March 12th, 2026. Each session lasted approximately 45 to 60 minutes and followed a pretty semi-structured format, allowing the team to ask important targeted questions while giving participants the opportunity to raise red alert or important topics they considered relevant. All interviews were conducted in the NARO conference room. However, the IT consultant interview was conducted remotely via video call.</p>
+      <p>The CEO provided some context on the business motivation for the assessment, the organizational structure, the employee access practices, and the security training efforts. The CEO stated that his password never expires, which conflicted with information later provided by the IT consultant indicating that passwords are set up to expire annually and automatically. This discrepancy was not resolved before the submission of this report. On top of this, the office manager addressed day-to-day operations, visitor sign-in procedures, physical access controls, and the lab area pin policy. The IT consultant described the network architecture, server and backup environment, patching approach, antivirus deployment, and remote access capabilities, along with cloud service configurations. But notably, the IT consultant was unable to confirm the specific make and model of the firewall or the exact remote access technology in use during the interview. The assessment team found all three participants cooperative and forthcoming, though some of their responses were incomplete or unknowledgeable. They also sometimes required a follow-up that could not be completed within the engagement time frame.</p>
+      <table class="matrix">
+        <tr><th>Date</th><th>Participant(s)</th><th>Role</th><th>Topics Discussed</th></tr>
+        <tr><td>3/10/2026</td><td>William Donaldson III</td><td>CEO</td><td>Business context and assessment motivation; organizational structure and staffing; employee access and permissions; password policies; security awareness training; prior incidents; business continuity priorities</td></tr>
+        <tr><td>3/10/2026</td><td>Karen</td><td>Office Manager</td><td>Day-to-day office operations; visitor sign-in and escort procedures; physical access controls (proximity cards, PIN keypad); suite layout and equipment areas; after-hours access; labs area usage</td></tr>
+        <tr><td>3/12/2026</td><td>James</td><td>External IT Consultant</td><td>Network architecture and segmentation; server and workstation management; backup procedures (local and off-site); patch management; antivirus and endpoint protection; remote access and cloud services; MFA status; remote monitoring and wipe capabilities</td></tr>
+      </table>
+
+      <h3 class="page-break">5.3&nbsp;&nbsp;Facility Walkthrough</h3>
+      <p class="prop-notice">NARO Proprietary Information</p>
+      <p>On March 10, 2026, following the on-site interviews with the CEO and Office Manager, the assessment team conducted a guided walkthrough of the NARO suite in the CyberTower building. The Office Manager accompanied the team throughout the tour. The walkthrough covered the full suite layout, including the reception area, open workspace, conference room, break room, executive offices, the dedicated labs area, and the server closet. The team documented physical access control mechanisms, equipment placement, environmental conditions, and general security posture at each location. All observations described below are factual; the assessment team&rsquo;s analysis and recommendations based on these observations are presented in Section 6.</p>
+      <p>At the suite entrance, the team observed a proximity card reader controlling access to the main door; all employees were observed using proximity cards to enter, and a visitor sign-in log was present at the reception desk (see [S-PHY-001], [S-IDT-001]). The open workspace contained general staff workstations and a shared network printer/copier. Executive offices for the CEO and key personnel were secured with standard interior door locks; no additional electronic access controls were observed on these doors. The conference room and break room were accessible to all personnel within the suite. The labs area was accessed through a separate door secured by a PIN-only keypad; no secondary authentication mechanism was observed at this entry point (see [W-PHY-002]). The server closet was secured by a proximity card reader restricted to the IT consultant and management personnel. Inside the server closet, the team observed the on-premises file and application server, a network rack housing the managed switch and perimeter firewall/router, and on-site backup media stored on the same rack (see [W-ENC-001]). No independent alarm system or surveillance camera system was identified within the NARO suite during the walkthrough; building-level after-hours controls are managed by the CyberTower landlord (see Section 2.2).</p>
+
+      <h3>5.4&nbsp;&nbsp;Technical Validation</h3>
+      <p>In addition to the documentation review, interviews, and facility walkthrough, the assessment team performed a series of non-destructive technical validation checks to verify the status of key security controls. These checks were conducted within the boundaries of the approved scope (see Section 2.2) and did not involve active penetration testing, vulnerability scanning, or exploitation of production systems. Technical information was gathered through a combination of direct observation during the facility walkthrough, review of configuration details provided by the external IT consultant during the March 12, 2026 interview, and examination of settings accessible through the on-premises server and workstation interfaces.</p>
+      <p>The team reviewed the following technical areas. <strong>Password policy:</strong> The documented password policy specifies a minimum length of eight characters, complexity requirements, and a password change frequency of once per year. The CEO stated during his interview that his password &ldquo;never expires,&rdquo; while the IT consultant indicated that passwords are configured to expire annually; this discrepancy was not resolved before the submission of this report (see [W-PWD-007]). <strong>Endpoint protection:</strong> Antivirus software was confirmed to be installed on user workstations and the on-premises server. Automatic updates appeared to be enabled based on information provided by the IT consultant, though update compliance across all endpoints was not independently verified by the assessment team. <strong>Patch management:</strong> No formal patch management process, schedule, or tracking mechanism was identified. The IT consultant indicated that patching is performed on an ad hoc basis using remote management tools (see [W-PAT-010]). <strong>Backup verification:</strong> On-site backup media was observed in the server closet during the facility walkthrough; the IT consultant confirmed that the backup media is not encrypted (see [W-ENC-001]). Off-site backups are maintained, and NARO has successfully restored data from backups on multiple occasions (see [S-BKP-005]). <strong>Logging and monitoring:</strong> The IT consultant confirmed that centralized logging and intrusion detection tools are deployed to monitor network activity (see [S-MON-001]). <strong>Remote access:</strong> Employees are confirmed to work remotely, but the specific remote access technology in use (VPN, RDP, or cloud portal) was not identified during the assessment. Multi-factor authentication is not required for any remote access method or cloud service (see [W-MFA-009]). <strong>Asset management:</strong> No formal software inventory is maintained (see [W-INV-001]), and no hardware asset register was provided to the assessment team.</p>
+      <p>Several factors limited the depth of technical validation. Certain production systems could not be taken offline or directly inspected in order to avoid disruption to ongoing business operations. Not all configuration details reported by the IT consultant could be independently verified by the assessment team within the engagement timeframe. The fixed duration of the assessment further constrained the number of technical checks and follow-up inquiries that could be completed. These limitations are discussed in detail in Section 2.2.</p>
+      <p class="prop-notice">NARO Proprietary Information</p>
+    </section>
+
+    <!-- ============ 6. ASSESSMENT RESULTS AND RECOMMENDATIONS ============ -->
+    <section class="section page-break">
+      <div class="section-header">
+        <img src="Core-Defend-Consulting.svg" alt="Core Defend Consulting" class="header-logo">
+        <span class="header-text">NARO Proprietary Information</span>
+      </div>
+      <h2>6&nbsp;&nbsp;Assessment Results and Recommendations</h2>
+      <p>This section presents the results obtained from the assessment activities described in Section 5. Findings are organized into three categories:</p>
+      <ul class="bullets">
+        <li><strong>Weaknesses</strong> are confirmed control failures or material gaps that could be exploited by an attacker. Each weakness includes a severity rating (High, Medium, or Low), justification, and recommended mitigations.</li>
+        <li><strong>Strengths</strong> are controls and practices that effectively reduce risk and should be maintained.</li>
+        <li><strong>Observations</strong> are items where evidence was insufficient to classify as a weakness, or the condition is outside NARO's direct control.</li>
+      </ul>
+      <p>Finding identifiers follow the convention: <strong>[Category-Area-Number]</strong> where Category is W (Weakness), S (Strength), or O (Observation), and Area is a short code for the domain (e.g., B=Backups, A=Access, P=Physical, N=Network, T=Training, D=Data).</p>
+
+      <!-- ---- 6.1 WEAKNESSES ---- -->
+      <h3>6.1&nbsp;&nbsp;Weaknesses</h3>
+
+      <div class="finding finding--high avoid-break">
+        <p class="title">(High) [W-MFA-009] No Multi-Factor Authentication Required</p>
+        <p><span class="label">Justification:</span> There is no indication that NARO requires multi-factor authentication (MFA) to access resources remotely or internal systems. Passwords should not be the only form of authentication, as they can easily be phished or stolen.</p>
+        <p><span class="label">Mitigations:</span> Implement multi-factor authentication for all remote access and critical internal systems. Deploy an MFA solution (e.g., authenticator app, hardware tokens) and enforce its use across all user accounts, prioritizing administrative and remote access accounts first. [LS]</p>
+      </div>
+
+      <div class="finding finding--high avoid-break">
+        <p class="title">(High) [W-ENC-001] On-Site Backups Not Encrypted</p>
+        <p><span class="label">Justification:</span> On-site backups are not encrypted, allowing anyone with access to the hard drive easy access to the data. If backup media is stolen or improperly disposed of, sensitive organizational data could be exposed without any additional barrier.</p>
+        <p><span class="label">Mitigations:</span> Encrypt all on-site backup media using strong encryption standards (e.g., AES-256). Implement key management procedures to ensure encryption keys are stored securely and separately from the backup media. [PB]</p>
+      </div>
+
+      <div class="finding finding--high avoid-break">
+        <p class="title">(High) [W-NET-001] Limited or No Network Segmentation Between OT and IT Networks</p>
+        <p><span class="label">Justification:</span> Limited or no network segmenting exists between operational technology systems and corporate IT networks. This weakness may allow an attacker who compromises a PC to hop from one device to the next. The wired network is configured as a flat network, indicating that a single compromised device grants an attacker lateral access to almost all systems. The only exception is the accounting VLAN, rendering all other systems vulnerable to internal movement.</p>
+        <p><span class="label">Mitigations:</span> Implement network segmentation using VLANs and firewall rules to isolate operational technology systems from corporate IT networks. Establish separate network zones for critical systems, user workstations, and guest access. Deploy internal firewalls or access control lists to restrict traffic between segments. [GN] [SG]</p>
+      </div>
+
+      <div class="finding finding--high avoid-break">
+        <p class="title">(High) [W-PWD-007] Weak Password Policy</p>
+        <p><span class="label">Justification:</span> NARO requires passwords to be changed only once per year, and while the complexity rules exist, the length requirement is only 8 characters long. This increases the risk of credential compromise through brute-force attacks or credential reuse over extended periods of time.</p>
+        <p><span class="label">Mitigations:</span> Update the password policy to require a minimum length of 12&ndash;16 characters and more frequent password changes (e.g., every 90 days) or adopt a passphrase-based approach aligned with current NIST guidelines. Implement account lockout thresholds and monitor for credential stuffing attempts. [IR]</p>
+      </div>
+
+      <div class="finding finding--mod avoid-break">
+        <p class="title">(Moderate) [W-PAT-010] Unstructured Patch Management Process</p>
+        <p><span class="label">Justification:</span> Patching processes seem to be unstructured and there was no observable patch schedule for operating systems or applications. Waiting too long to apply patches can leave known vulnerabilities unpatched in the environment, providing attackers with well-documented exploitation paths.</p>
+        <p><span class="label">Mitigations:</span> Establish a formal patch management policy with a defined schedule (e.g., critical patches within 72 hours, routine patches monthly). Assign a responsible party, maintain a patch log, and use automated tools where possible to track and deploy updates. [LS]</p>
+      </div>
+
+      <div class="finding finding--mod avoid-break">
+        <p class="title">(Moderate) [W-INV-001] No Software Inventory Maintained</p>
+        <p><span class="label">Justification:</span> A software inventory is not kept, making it difficult to ensure all software is up to date and secure. Without a comprehensive inventory, unauthorized or end-of-life software may remain deployed, increasing the attack surface.</p>
+        <p><span class="label">Mitigations:</span> Create and maintain a comprehensive software inventory that includes application names, versions, license status, and responsible owners. Use automated discovery tools to identify all installed software and review the inventory on a regular basis. [PB]</p>
+      </div>
+
+      <div class="finding finding--mod avoid-break">
+        <p class="title">(Moderate) [W-ACC-002] Inconsistent User Account Access Management</p>
+        <p><span class="label">Justification:</span> User account access management procedures appear inconsistent, with some privileged accounts lacking clearly defined role-based access restrictions. This increases the risk of unauthorized access to sensitive systems and data.</p>
+        <p><span class="label">Mitigations:</span> Implement a formal role-based access control (RBAC) framework. Define access levels for each role, conduct periodic access reviews, and ensure that privileged accounts are clearly documented with defined responsibilities and restrictions. [GN]</p>
+      </div>
+
+      <div class="finding finding--mod avoid-break">
+        <p class="title">(Moderate) [W-AUD-008] No Regular Internal Security Audits</p>
+        <p><span class="label">Justification:</span> This is NARO's first security assessment, and they do not conduct regular internal audits. Without continuous evaluation, vulnerabilities may go undetected for long periods, weakening the organization's overall security posture.</p>
+        <p><span class="label">Mitigations:</span> Establish a schedule for regular internal security audits (e.g., annually) and consider periodic third-party assessments. Develop audit checklists based on the findings of this assessment and track remediation progress over time. [IR]</p>
+      </div>
+
+      <div class="finding finding--mod avoid-break">
+        <p class="title">(Moderate) [W-PHY-002] PIN-Only Access Control for Labs Area</p>
+        <p><span class="label">Justification:</span> Access to the labs area relies solely on a PIN-based keypad. If the PIN is shared, observed, or guessed, there is no secondary measure to prevent unauthorized physical entry into sensitive areas.</p>
+        <p><span class="label">Mitigations:</span> Supplement the PIN-based keypad with a second authentication factor such as proximity cards or biometric readers. Change PINs regularly, limit the number of personnel who know the PIN, and monitor access logs for anomalies. [SG]</p>
+      </div>
+
+      <!-- ---- 6.2 STRENGTHS ---- -->
+      <h3 class="page-break">6.2&nbsp;&nbsp;Strengths</h3>
+      <p class="prop-notice">NARO Proprietary Information</p>
+
+      <p><strong>Backups:</strong></p>
+      <ul class="bullets">
+        <li>[S-BKP-005] Backup copies of critical data are kept locally and off-site. Having backup copies can help mitigate data loss from hardware failures, ransomware attacks and other events. [LS]</li>
+      </ul>
+
+      <p><strong>Physical Security:</strong></p>
+      <ul class="bullets">
+        <li>[S-IDT-001] Adequate policies for identification of employees and visitors are in place, allowing for intruders to be quickly detected and expelled. [PB]</li>
+        <li>[S-PHY-001] The offices area uses proximity cards with a recognized standard for access control, providing a consistent and auditable physical security layer. [SG]</li>
+      </ul>
+
+      <p><strong>Security Monitoring:</strong></p>
+      <ul class="bullets">
+        <li>[S-MON-001] NARO demonstrates a strong commitment to security monitoring through the use of centralized logging and intrusion detection tools, which improve the organization's ability to detect and respond to suspicious activity. [GN]</li>
+      </ul>
+
+      <p><strong>Remote Management:</strong></p>
+      <ul class="bullets">
+        <li>[S-RMT-004] NARO has the ability to remotely monitor systems and delete data from laptops, which is a strong control for protecting sensitive information in case of device loss or compromise. [IR]</li>
+      </ul>
+
+      <!-- ---- 6.3 OBSERVATIONS ---- -->
+      <h3 class="page-break">6.3&nbsp;&nbsp;Observations</h3>
+      <p class="prop-notice">NARO Proprietary Information</p>
+
+      <div class="finding finding--obs avoid-break">
+        <p class="title">[O-DOC-006] Security Documentation May Benefit from Consolidation</p>
+        <p><span class="label">Description:</span> There are indications that security documentation is available. However, it may be beneficial to streamline any existing security documentation into one security policy and any supplementary procedures.</p>
+        <p><span class="label">Recommendation:</span> Consolidate existing security documentation into a single, comprehensive security policy with clearly organized supplementary procedures. Ensure the policy is versioned, reviewed annually, and accessible to all relevant personnel. [LS]</p>
+      </div>
+
+      <div class="finding finding--obs avoid-break">
+        <p class="title">[O-POL-001] Policies, Inventory, and Response Plans Infrequently Updated</p>
+        <p><span class="label">Description:</span> Policies, inventory, and response plans are infrequently updated. Without regular review and revision cycles, these documents may not reflect current threats, organizational changes, or regulatory requirements.</p>
+        <p><span class="label">Recommendation:</span> Establish a formal review cycle (e.g., annually or after significant changes) for all security policies, asset inventories, and incident response plans. Assign document owners responsible for ensuring timely updates. [PB]</p>
+      </div>
+
+      <div class="finding finding--obs avoid-break">
+        <p class="title">[O-TRN-001] Security Awareness Training Effectiveness Depends on Continued Reinforcement</p>
+        <p><span class="label">Description:</span> Security awareness among employees appears to be improving through training programs, though the effectiveness of these programs depends on continued reinforcement and periodic testing.</p>
+        <p><span class="label">Recommendation:</span> Continue and expand security awareness training with periodic phishing simulations and knowledge assessments. Track completion rates and test results to measure effectiveness over time and identify areas for improvement. [GN]</p>
+      </div>
+
+      <div class="finding finding--obs avoid-break">
+        <p class="title">[O-REC-004] Backup Recovery Procedures Not Fully Standardized</p>
+        <p><span class="label">Description:</span> NARO has successfully restored data from backups multiple times, showing functional recovery capability. However, reliance on older spare systems and informal processes suggests recovery procedures are not fully standardized or optimized for rapid response.</p>
+        <p><span class="label">Recommendation:</span> Formalize disaster recovery and backup restoration procedures into a documented plan with defined roles, timelines, and success criteria. Replace reliance on older spare systems with a tested, current recovery environment. Conduct regular recovery drills. [IR]</p>
+      </div>
+
+      <div class="finding finding--obs avoid-break">
+        <p class="title">[O-NET-001] Guest Wireless Network Requires No Password</p>
+        <p><span class="label">Description:</span> The guest wireless network requires no password, which raises questions about whether guest traffic is isolated from the business network and monitored for misuse.</p>
+        <p><span class="label">Recommendation:</span> Verify that the guest wireless network is fully isolated from the internal business network. Implement a captive portal or basic authentication for guest access and enable logging to monitor for potential misuse. [SG]</p>
+      </div>
+      <p class="prop-notice">NARO Proprietary Information</p>
+    </section>
+
+    <!-- ============ 7. CONCLUSIONS AND FOLLOW-ON ACTIVITIES ============ -->
+    <section class="section page-break">
+      <div class="section-header">
+        <img src="Core-Defend-Consulting.svg" alt="Core Defend Consulting" class="header-logo">
+        <span class="header-text">NARO Proprietary Information</span>
+      </div>
+      <h2>7&nbsp;&nbsp;Conclusions and Follow-on Activities</h2>
+      <p>The assessment team found that NARO does apply several industry best practices across its facilities, its systems, and its procedures. The organization maintains the proximity card access controls at the suite entrance, enforces the visitor escort policies, keeps both the local and the off-site backups of critical data, deploys the centralized logging and intrusion detection tools, and also retains the ability to remotely monitor and wipe the company laptops. These strengths demonstrate that NARO&rsquo;s leadership takes security seriously and has laid a solid foundation to build upon. However, the team also identified nine weaknesses and five observations that, if left unaddressed, could potentially be exploited by an adversary to compromise NARO&rsquo;s systems and their information. Four of these weaknesses were rated high severity: the absence of multi-factor authentication across all of the systems and the remote access methods [W-MFA-009], the unencrypted on-site backup media [W-ENC-001], a flat network architecture with minimal segmentation [W-NET-001], and the password policy that does not currently meet the industry standards [W-PWD-007]. Given the concerns that originally motivated this particular engagement, specifically the ransomware attack that took AOTIR offline for approximately two months, the team strongly recommends that NARO prioritizes the remediation of the findings related to backup encryption and access management, as those are the areas most directly tied to ransomware resilience and data protection.</p>
+      <p>For follow-on activities, the team recommends:</p>
+      <table class="matrix">
+        <tr><th>Priority</th><th>Activity</th><th>Timeframe</th><th>Owner</th></tr>
+        <tr><td>1</td><td>Implement multi-factor authentication for all remote access and critical systems [W-MFA-009]</td><td>0&ndash;30 days</td><td>External IT Consultant / CEO</td></tr>
+        <tr><td>1</td><td>Encrypt all on-site backup media using AES-256 or equivalent [W-ENC-001]</td><td>0&ndash;30 days</td><td>External IT Consultant</td></tr>
+        <tr><td>1</td><td>Implement network segmentation between workstations, servers, and labs equipment [W-NET-001]</td><td>0&ndash;30 days</td><td>External IT Consultant</td></tr>
+        <tr><td>1</td><td>Update password policy to require 12&ndash;16 character minimum and more frequent rotation [W-PWD-007]</td><td>0&ndash;30 days</td><td>External IT Consultant / CEO</td></tr>
+        <tr><td>2</td><td>Establish a formal patch management process with a defined schedule [W-PAT-010]</td><td>30&ndash;90 days</td><td>External IT Consultant</td></tr>
+        <tr><td>2</td><td>Create and maintain a comprehensive software and hardware inventory [W-INV-001]</td><td>30&ndash;90 days</td><td>External IT Consultant / Office Manager</td></tr>
+        <tr><td>2</td><td>Implement role-based access control and conduct periodic access reviews [W-ACC-002]</td><td>30&ndash;90 days</td><td>CEO / External IT Consultant</td></tr>
+        <tr><td>2</td><td>Establish a schedule for regular internal security audits [W-AUD-008]</td><td>30&ndash;90 days</td><td>CEO</td></tr>
+        <tr><td>2</td><td>Supplement PIN-only labs access with a second authentication factor [W-PHY-002]</td><td>30&ndash;90 days</td><td>Office Manager / External IT Consultant</td></tr>
+        <tr><td>3</td><td>Consolidate security documentation into a single comprehensive policy [O-DOC-006]</td><td>30&ndash;90 days</td><td>CEO / Office Manager</td></tr>
+        <tr><td>3</td><td>Establish a formal review cycle for all policies, inventories, and response plans [O-POL-001]</td><td>30&ndash;90 days</td><td>CEO</td></tr>
+        <tr><td>3</td><td>Verify guest wireless isolation from the internal business network [O-NET-001]</td><td>30&ndash;90 days</td><td>External IT Consultant</td></tr>
+        <tr><td>3</td><td>Formalize disaster recovery and backup restoration procedures [O-REC-004]</td><td>30&ndash;90 days</td><td>External IT Consultant / CEO</td></tr>
+        <tr><td>4</td><td>Continue and expand security awareness training with phishing simulations [O-TRN-001]</td><td>90+ days</td><td>CEO / Office Manager</td></tr>
+        <tr><td>4</td><td>Conduct a follow-up reassessment to measure remediation progress and establish a baseline</td><td>90+ days</td><td>CEO / Core Defend Consulting</td></tr>
+      </table>
+      <p>Beyond the immediate remediation activities that are listed above, the team recommends that NARO establish an ongoing cadence of security activities to maintain and continue improving its overall posture over time. This should include the annual cybersecurity reassessments conducted by an independent third party, the quarterly reviews of all of the security policies and procedures to ensure they remain current, and also periodic refresher training for all of the employees with a focus on the phishing awareness and the password hygiene. NARO should also work with the external IT consultant to implement the automated patch management and the endpoint compliance monitoring so that the organization is not relying on ad hoc processes for the critical updates.</p>
+      <p>Additionally, given all of the sensitive customer information that NARO processes, including the credit card data, the organization should evaluate whether a cyber liability insurance policy is appropriate for its particular risk profile. Cyber insurance can help offset the financial impact of a breach or a ransomware event and is increasingly common among small businesses in similar industries. The team also recommends that NARO formalize a written incident response plan that clearly defines the roles, the responsibilities, the communication procedures, and the escalation paths in the event of a security incident. Having this plan in place and tested well before an incident occurs will significantly reduce the response time and help minimize the overall damage. Core Defend Consulting remains available to assist NARO with any of these follow-on activities and looks forward to supporting the organization&rsquo;s continued progress toward a stronger and more resilient security posture.</p>
+      <p class="prop-notice">NARO Proprietary Information</p>
+    </section>
+
+  </main>
+</body>
+</html>
